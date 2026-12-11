@@ -40,55 +40,25 @@
   min-width: 200px;
 }
 
-.logoBadge {
+.logoImg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover;
+  box-shadow: 0 3px 12px rgba(12, 38, 30, 0.16);
+  border: 1.5px solid rgba(197, 157, 95, 0.45);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), width var(--transition-fast), height var(--transition-fast);
+}
+
+.scrolled .logoImg {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #1a4d3d 0%, #0c261e 100%);
-  border: 2px solid var(--color-gold);
-  padding: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 10px rgba(12, 38, 30, 0.2);
-  flex-shrink: 0;
-  transition: transform var(--transition-fast);
 }
 
-.brand:hover .logoBadge {
-  transform: rotate(5deg) scale(1.04);
-}
-
-.logoInnerRing {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 1px dashed rgba(223, 190, 132, 0.6);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.logoCrown {
-  font-size: 9px;
-  margin-top: 1px;
-}
-
-.logoAcronym {
-  font-family: var(--font-serif);
-  font-size: 12px;
-  font-weight: 700;
-  color: #dfbe84;
-  letter-spacing: 1px;
-}
-
-.logoSubtext {
-  font-size: 4.5px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.6px;
+.brand:hover .logoImg {
+  transform: scale(1.05);
 }
 
 .brandTitleWrap {
@@ -148,7 +118,8 @@
   padding: 8px clamp(4px, 0.6vw, 10px);
   transition: all var(--transition-fast);
   display: inline-block;
-  white-space: nowrap; /* Prevents ABOUT US and CONTACT US from wrapping into two lines! */
+  white-space: nowrap;
+  /* Prevents ABOUT US and CONTACT US from wrapping into two lines! */
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
@@ -229,18 +200,22 @@
 }
 
 /* Mobile & Tablet Drawer */
+.mobileBackdrop {
+  display: none;
+}
+
 .mobileDrawer {
   display: none;
   position: fixed;
   top: 84px;
   left: 0;
   width: 100%;
-  max-height: calc(100vh - 84px);
+  max-height: calc(100dvh - 84px);
   overflow-y: auto;
   background: rgba(12, 38, 30, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  padding: 24px 20px 36px;
+  padding: 20px 20px 32px;
   border-bottom: 2px solid var(--color-gold);
   transform: translateY(-100%);
   opacity: 0;
@@ -250,10 +225,66 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
+.scrolled .mobileDrawer {
+  top: 72px;
+  max-height: calc(100dvh - 72px);
+}
+
 .mobileOpen {
   transform: translateY(0);
   opacity: 1;
   pointer-events: auto;
+}
+
+.mobileCurrencyWrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 157, 95, 0.3);
+  border-radius: var(--radius-sm);
+  flex-wrap: wrap;
+}
+
+.mobileCurrencyHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-light);
+}
+
+.mobileCurrencyIcon {
+  color: var(--color-gold);
+}
+
+.mobileCurrencyPills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobileCurrencyPill {
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #d1dbd6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobileCurrencyActive {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #0c261e;
 }
 
 .mobileNavList {
@@ -306,17 +337,59 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.mobileSocialRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobileSocialLabel {
+  font-size: 0.78rem;
+  color: #a7bbb0;
+  font-weight: 500;
+}
+
+.mobileSocialIcons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileSocialLink {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(197, 157, 95, 0.35);
+  color: var(--color-gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.mobileSocialLink:active {
+  background: var(--color-gold);
+  color: #0c261e;
+}
+
 /* Tablet & Laptop Breakpoints */
 @media (max-width: 1140px) {
   .brand {
     min-width: auto;
   }
+
   .navActions {
     min-width: auto;
   }
+
   .navList {
     gap: 12px;
   }
+
   .navLink {
     font-size: 0.8rem;
     padding: 6px 6px;
@@ -324,23 +397,37 @@
 }
 
 @media (max-width: 1024px) {
+
   /* On tablets and mobile, switch to the responsive drawer */
   .navMenu {
     display: none;
   }
+
   .mobileToggle {
     display: flex;
   }
+
+  .mobileBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 25, 19, 0.55);
+    z-index: 88;
+  }
+
   .mobileDrawer {
     display: block;
   }
+
   .bookNowBtn {
     padding: 8px 14px;
     font-size: 0.78rem;
   }
+
   .brandName {
     font-size: 1.15rem;
   }
+
   .brandSub {
     font-size: 0.6rem;
   }
@@ -348,23 +435,61 @@
 
 @media (max-width: 600px) {
   .navbarContainer {
-    height: 72px;
+    height: 68px;
   }
+
+  .scrolled .navbarContainer {
+    height: 64px;
+  }
+
   .mobileDrawer {
-    top: 72px;
-    max-height: calc(100vh - 72px);
+    top: 68px;
+    max-height: calc(100dvh - 68px);
+    padding: 16px 16px 28px;
   }
-  .logoBadge {
+
+  .scrolled .mobileDrawer {
+    top: 64px;
+    max-height: calc(100dvh - 64px);
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .logoImg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .scrolled .logoImg {
     width: 42px;
     height: 42px;
   }
+
+  .brandName {
+    font-size: 1.05rem;
+  }
+
   .brandSub {
     display: none;
   }
+
+  .navActions {
+    gap: 8px;
+  }
+
   .bookNowBtn span {
     display: none;
   }
+
   .bookNowBtn {
-    padding: 8px 10px;
+    padding: 9px 11px;
+    min-height: 40px;
+  }
+
+  .mobileToggle {
+    min-width: 40px;
+    min-height: 40px;
   }
 }

@@ -109,6 +109,11 @@ export default function Footer({ onOpenCookies }) {
           {/* Brand Col */}
           <div className={styles.brandCol}>
             <div className={styles.brandTitleWrap}>
+              <img
+                src="/images/logo.png"
+                alt="Lake Crown Beira Logo"
+                className={styles.footerLogo}
+              />
               <h3 className={styles.brandName}>LAKE CROWN BEIRA</h3>
             </div>
             <p className={styles.brandTagline}>Where comfort meets elegance.</p>

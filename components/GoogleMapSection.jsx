@@ -20,7 +20,7 @@ export default function GoogleMapSection() {
           </p>
         </div>
 
-        <div className={styles.mapCard}>
+        <div className={styles.mapCard} data-card-reveal="">
           {/* Map Info Sidebar */}
           <div className={styles.infoCol}>
             <div className={styles.propertyBadge}>

@@ -142,8 +142,56 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .attractionsSection {
+    padding: 56px 0;
+  }
+  .sliderOuter {
+    margin: 0 -16px;
+  }
   .grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 4px 16px 8px;
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .attractionCard {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    opacity: 1 !important;
+    animation: none !important;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.45s ease,
+      box-shadow 0.45s ease,
+      border-color 0.45s ease;
+  }
+  .slideInactive {
+    transform: scale(0.94);
+    opacity: 0.84 !important;
+  }
+  .slideActive {
+    transform: scale(1);
+    opacity: 1 !important;
+    border-color: rgba(197, 157, 95, 0.65);
+    box-shadow: 0 12px 28px rgba(12, 38, 30, 0.16);
+  }
+  .attractionCard:active {
+    transform: scale(0.98);
+  }
+  .attractionCard:hover .spotImage {
+    transform: none;
+  }
+  .cardContent {
+    padding: 16px;
+  }
+  .spotTitle {
+    font-size: 1.05rem;
+    min-height: auto;
   }
 }

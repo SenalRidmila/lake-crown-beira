@@ -137,7 +137,7 @@ export default function AmenitiesSection() {
             const Icon = cat.icon;
 
             return (
-              <div key={cat.id} className={styles.categoryPanel} role="tabpanel">
+              <div key={cat.id} className={styles.categoryPanel} role="tabpanel" data-card-reveal="">
                 <div className={styles.panelHeader}>
                   <div className={styles.panelIconCircle}>
                     <Icon size={26} className={styles.panelHeaderIcon} />
@@ -152,7 +152,12 @@ export default function AmenitiesSection() {
 
                 <div className={styles.itemsGrid}>
                   {cat.items.map((item, idx) => (
-                    <div key={idx} className={styles.itemCard}>
+                    <div
+                      key={idx}
+                      className={styles.itemCard}
+                      data-card-reveal=""
+                      style={{ '--card-delay': `${Math.min(idx, 7) * 45}ms` }}
+                    >
                       <CheckCircle size={18} className={styles.itemCheck} />
                       <span className={styles.itemText}>{item}</span>
                     </div>

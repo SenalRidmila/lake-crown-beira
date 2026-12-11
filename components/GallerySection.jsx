@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ZoomIn, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import MobileCarouselControls from './MobileCarouselControls';
+import useMobileAutoSlider from './useMobileAutoSlider';
 import styles from './GallerySection.module.css';
 
 export const GALLERY_ITEMS = [
@@ -64,14 +66,27 @@ const CATEGORIES = [
   { id: 'lake', label: 'BEIRA LAKE & CITY' },
 ];
 
-export default function GallerySection({ selectedImage, setSelectedImage }) {
+export default function GallerySection() {
   const [filter, setFilter] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const touchStartXRef = useRef(null);
 
   const filteredItems =
     filter === 'all'
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === filter);
+
+  const { sliderRef, activeSlide, scrollToSlide, handleScroll, resetToFirst, pauseProps } =
+    useMobileAutoSlider({
+      itemCount: filteredItems.length,
+      intervalMs: 3800,
+      paused: lightboxIndex !== null,
+    });
+
+  const handleFilterChange = (catId) => {
+    setFilter(catId);
+    resetToFirst();
+  };
 
   const openLightbox = (index) => {
     setLightboxIndex(index);
@@ -82,13 +97,50 @@ export default function GallerySection({ selectedImage, setSelectedImage }) {
   };
 
   const nextImage = (e) => {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     setLightboxIndex((prev) => (prev + 1) % filteredItems.length);
   };
 
   const prevImage = (e) => {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     setLightboxIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % filteredItems.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + filteredItems.length) % filteredItems.length
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [lightboxIndex, filteredItems.length]);
+
+  const handleLightboxTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0].clientX;
+  };
+
+  const handleLightboxTouchEnd = (e) => {
+    if (touchStartXRef.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) nextImage();
+      else prevImage();
+    }
   };
 
   return (
@@ -109,7 +161,7 @@ export default function GallerySection({ selectedImage, setSelectedImage }) {
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
-              onClick={() => setFilter(cat.id)}
+              onClick={() => handleFilterChange(cat.id)}
               className={`${styles.filterBtn} ${filter === cat.id ? styles.filterActive : ''}`}
               id={`gallery-filter-${cat.id}`}
             >
@@ -118,27 +170,51 @@ export default function GallerySection({ selectedImage, setSelectedImage }) {
           ))}
         </div>
 
-        {/* Gallery Grid */}
-        <div className={styles.galleryGrid}>
-          {filteredItems.map((item, idx) => (
-            <div
-              key={item.id}
-              className={`${styles.galleryCard} ${idx === 0 ? styles.featuredCard : ''}`}
-              onClick={() => openLightbox(idx)}
-              role="button"
-              tabIndex={0}
-              id={`gallery-item-${item.id}`}
-            >
-              <img src={item.src} alt={item.title} className={styles.galleryImg} />
-              <div className={styles.overlay}>
-                <div className={styles.zoomCircle}>
-                  <ZoomIn size={20} className={styles.zoomIcon} />
+        {/* Gallery Grid (Desktop) / Auto-Slide Carousel (Mobile) */}
+        <div className={styles.sliderOuter}>
+          <div
+            ref={sliderRef}
+            onScroll={handleScroll}
+            {...pauseProps}
+            className={styles.galleryGrid}
+          >
+            {filteredItems.map((item, idx) => (
+              <div
+                key={item.id}
+                className={`${styles.galleryCard} ${idx === 0 ? styles.featuredCard : ''} ${
+                  idx === activeSlide ? styles.slideActive : styles.slideInactive
+                }`}
+                data-card-reveal=""
+                style={{ '--card-delay': `${Math.min(idx, 5) * 70}ms` }}
+                onClick={() => openLightbox(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(idx);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                id={`gallery-item-${item.id}`}
+              >
+                <img src={item.src} alt={item.title} className={styles.galleryImg} />
+                <div className={styles.overlay}>
+                  <div className={styles.zoomCircle}>
+                    <ZoomIn size={20} className={styles.zoomIcon} />
+                  </div>
+                  <h4 className={styles.itemTitle}>{item.title}</h4>
+                  <p className={styles.itemCaption}>{item.caption}</p>
                 </div>
-                <h4 className={styles.itemTitle}>{item.title}</h4>
-                <p className={styles.itemCaption}>{item.caption}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <MobileCarouselControls
+            count={filteredItems.length}
+            activeIndex={activeSlide}
+            onSelect={scrollToSlide}
+            label="Swipe gallery"
+          />
         </div>
       </div>
 
@@ -180,8 +256,12 @@ export default function GallerySection({ selectedImage, setSelectedImage }) {
               <ChevronRight size={32} />
             </button>
 
-            {/* Main Lightbox Image */}
-            <div className={styles.lightboxImageWrap}>
+            {/* Main Lightbox Image (Touch Swipe Enabled) */}
+            <div
+              className={styles.lightboxImageWrap}
+              onTouchStart={handleLightboxTouchStart}
+              onTouchEnd={handleLightboxTouchEnd}
+            >
               <img
                 src={filteredItems[lightboxIndex].src}
                 alt={filteredItems[lightboxIndex].title}

@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { MapPin, Navigation, Clock, ExternalLink } from 'lucide-react';
+import MobileCarouselControls from './MobileCarouselControls';
+import useMobileAutoSlider from './useMobileAutoSlider';
 import styles from './AttractionsSection.module.css';
 
 const ATTRACTIONS = [
@@ -53,6 +55,12 @@ const ATTRACTIONS = [
 ];
 
 export default function AttractionsSection() {
+  const { sliderRef, activeSlide, scrollToSlide, handleScroll, pauseProps } =
+    useMobileAutoSlider({
+      itemCount: ATTRACTIONS.length,
+      intervalMs: 4000,
+    });
+
   return (
     <section id="attractions" className={styles.attractionsSection}>
       <div className="container">
@@ -66,49 +74,71 @@ export default function AttractionsSection() {
           </p>
         </div>
 
-        {/* Attractions Grid */}
-        <div className={styles.grid}>
-          {ATTRACTIONS.map((spot) => (
-            <div key={spot.id} className={styles.attractionCard} id={`attraction-${spot.id}`}>
-              <div className={styles.imageWrap}>
-                <img
-                  src={spot.image}
-                  alt={spot.title}
-                  className={styles.spotImage}
-                  style={spot.imagePosition ? { objectPosition: spot.imagePosition } : undefined}
-                />
-                <span className={styles.spotType}>{spot.type}</span>
-              </div>
-
-              <div className={styles.cardContent}>
-                <div className={styles.badgeRow}>
-                  <div className={styles.distanceBadge}>
-                    <MapPin size={13} className={styles.badgeIcon} />
-                    <span>{spot.distance}</span>
-                  </div>
-                  <div className={styles.timeBadge}>
-                    <Clock size={13} className={styles.badgeIcon} />
-                    <span>{spot.travelTime}</span>
-                  </div>
+        {/* Attractions Grid (Desktop) / Auto-Slide Carousel (Mobile) */}
+        <div className={styles.sliderOuter}>
+          <div
+            ref={sliderRef}
+            onScroll={handleScroll}
+            {...pauseProps}
+            className={styles.grid}
+          >
+            {ATTRACTIONS.map((spot, idx) => (
+              <div
+                key={spot.id}
+                className={`${styles.attractionCard} ${
+                  idx === activeSlide ? styles.slideActive : styles.slideInactive
+                }`}
+                data-card-reveal=""
+                style={{ '--card-delay': `${idx * 80}ms` }}
+                id={`attraction-${spot.id}`}
+              >
+                <div className={styles.imageWrap}>
+                  <img
+                    src={spot.image}
+                    alt={spot.title}
+                    className={styles.spotImage}
+                    style={spot.imagePosition ? { objectPosition: spot.imagePosition } : undefined}
+                  />
+                  <span className={styles.spotType}>{spot.type}</span>
                 </div>
 
-                <h3 className={styles.spotTitle}>{spot.title}</h3>
-                <p className={styles.spotDescription}>{spot.description}</p>
+                <div className={styles.cardContent}>
+                  <div className={styles.badgeRow}>
+                    <div className={styles.distanceBadge}>
+                      <MapPin size={13} className={styles.badgeIcon} />
+                      <span>{spot.distance}</span>
+                    </div>
+                    <div className={styles.timeBadge}>
+                      <Clock size={13} className={styles.badgeIcon} />
+                      <span>{spot.travelTime}</span>
+                    </div>
+                  </div>
 
-                <a
-                  href={spot.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.directionsLink}
-                  id={`directions-link-${spot.id}`}
-                >
-                  <Navigation size={15} />
-                  <span>Get Directions</span>
-                  <ExternalLink size={13} className={styles.extIcon} />
-                </a>
+                  <h3 className={styles.spotTitle}>{spot.title}</h3>
+                  <p className={styles.spotDescription}>{spot.description}</p>
+
+                  <a
+                    href={spot.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.directionsLink}
+                    id={`directions-link-${spot.id}`}
+                  >
+                    <Navigation size={15} />
+                    <span>Get Directions</span>
+                    <ExternalLink size={13} className={styles.extIcon} />
+                  </a>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <MobileCarouselControls
+            count={ATTRACTIONS.length}
+            activeIndex={activeSlide}
+            onSelect={scrollToSlide}
+            label="Swipe attractions"
+          />
         </div>
       </div>
     </section>

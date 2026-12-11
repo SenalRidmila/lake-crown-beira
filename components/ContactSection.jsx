@@ -130,7 +130,7 @@ export default function ContactSection() {
         <div className={styles.contactGrid}>
           {/* Left Column: Direct Contact Info Cards */}
           <div className={styles.infoCol}>
-            <div className={styles.infoCard}>
+            <div className={styles.infoCard} data-card-reveal="" style={{ '--card-delay': '0ms' }}>
               <div className={styles.cardHeader}>
                 <div className={styles.iconCircle}>
                   <Phone size={22} className={styles.cardIcon} />
@@ -152,7 +152,7 @@ export default function ContactSection() {
               </a>
             </div>
 
-            <div className={styles.infoCard}>
+            <div className={styles.infoCard} data-card-reveal="" style={{ '--card-delay': '80ms' }}>
               <div className={styles.cardHeader}>
                 <div className={styles.iconCircle}>
                   <Mail size={22} className={styles.cardIcon} />
@@ -174,7 +174,7 @@ export default function ContactSection() {
               </a>
             </div>
 
-            <div className={styles.infoCard}>
+            <div className={styles.infoCard} data-card-reveal="" style={{ '--card-delay': '160ms' }}>
               <div className={styles.cardHeader}>
                 <div className={styles.iconCircle}>
                   <MessageCircle size={22} className={styles.cardIcon} />
@@ -201,7 +201,7 @@ export default function ContactSection() {
 
           {/* Right Column: Secure Reservation Inquiry Form */}
           <div className={styles.formCol}>
-            <div className={styles.formWrapper}>
+            <div className={styles.formWrapper} data-card-reveal="" style={{ '--card-delay': '120ms' }}>
               <div className={styles.formHeader}>
                 <div className={styles.securityBadge}>
                   <ShieldCheck size={16} className={styles.shieldIcon} />

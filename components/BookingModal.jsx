@@ -53,6 +53,33 @@ export default function BookingModal({ isOpen, onClose, initialData = {} }) {
     if (initialData.guests) setGuests(initialData.guests);
   }, [initialData]);
 
+  const handleClose = () => {
+    setStep(1);
+    setConfirmedBooking(null);
+    setValidationError('');
+    onClose();
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setStep(1);
+        setConfirmedBooking(null);
+        setValidationError('');
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   // Calculate nights
@@ -126,12 +153,16 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={handleClose}>
       <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className={styles.modalHeader}>
           <div className={styles.headerTitleWrap}>
-            <span className={styles.crownEmblem}>👑</span>
+            <img
+              src="/images/logo.png"
+              alt="Lake Crown Beira"
+              className={styles.modalLogo}
+            />
             <div>
               <h3 className={styles.modalHeading}>Lake Crown Beira Reservation</h3>
               <p className={styles.modalSub}>
@@ -141,7 +172,7 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
               </p>
             </div>
           </div>
-          <button onClick={onClose} className={styles.closeBtn} aria-label="Close modal">
+          <button onClick={handleClose} className={styles.closeBtn} aria-label="Close modal">
             <X size={20} />
           </button>
         </div>
@@ -471,7 +502,7 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
 
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="btn btn-outline-gold"
                   style={{ width: '100%' }}
                 >

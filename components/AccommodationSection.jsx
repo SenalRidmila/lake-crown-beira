@@ -3,6 +3,7 @@
 import React from 'react';
 import { Bed, Users, Check, ArrowRight, Eye, Star } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
+import useMobileAutoSlider from './useMobileAutoSlider';
 import styles from './AccommodationSection.module.css';
 
 export const ROOMS_DATA = [
@@ -40,6 +41,18 @@ export const ROOMS_DATA = [
 
 export default function AccommodationSection({ onOpenBooking, onSelectRoomDetails }) {
   const { formatPrice } = useCurrency();
+  const totalPhotos = ROOMS_DATA[0]?.gallery?.length || 1;
+  const {
+    sliderRef: mobileGalleryRef,
+    activeSlide: activePhotoIndex,
+    scrollToSlide: scrollMobileGalleryTo,
+    handleScroll: handleMobileGalleryScroll,
+    pauseProps,
+  } = useMobileAutoSlider({
+    itemCount: totalPhotos,
+    intervalMs: 3600,
+    fullWidth: true,
+  });
 
   return (
     <section id="accommodation" className={styles.accommodationSection}>
@@ -57,14 +70,61 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
         {/* Accommodation Cards Grid */}
         <div className={styles.roomsGrid}>
           {ROOMS_DATA.map((room) => (
-            <div key={room.id} className={styles.roomCard} id={`room-card-${room.id}`}>
-              {/* Image Header with Tag & Badge */}
+            <div
+              key={room.id}
+              className={styles.roomCard}
+              id={`room-card-${room.id}`}
+              data-card-reveal=""
+            >
+              {/* Image Header with Tag & Badge (Desktop static / Mobile auto-slide gallery) */}
               <div className={styles.roomImageWrap}>
-                <img src={room.image} alt={room.name} className={styles.roomImage} />
+                <img
+                  src={room.image}
+                  alt={room.name}
+                  className={`${styles.roomImage} ${styles.desktopImage}`}
+                />
+
+                <div
+                  ref={mobileGalleryRef}
+                  onScroll={handleMobileGalleryScroll}
+                  {...pauseProps}
+                  className={styles.mobilePhotoSlider}
+                  aria-label="Swipe residence photos"
+                >
+                  {room.gallery.map((photoSrc, idx) => (
+                    <div key={photoSrc} className={styles.mobileSlide}>
+                      <img
+                        src={photoSrc}
+                        alt={`${room.name} - Photo ${idx + 1}`}
+                        className={styles.roomImage}
+                      />
+                    </div>
+                  ))}
+                </div>
+
                 <span className={styles.roomTag}>{room.tag}</span>
                 <div className={styles.ratingBadge}>
                   <Star size={13} fill="currentColor" className={styles.starIcon} />
                   <span>{room.rating}</span>
+                </div>
+
+                <div className={styles.mobileSliderOverlay}>
+                  <div className={styles.mobileDots}>
+                    {room.gallery.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => scrollMobileGalleryTo(idx)}
+                        className={`${styles.mobileDot} ${
+                          idx === activePhotoIndex ? styles.mobileDotActive : ''
+                        }`}
+                        aria-label={`View photo ${idx + 1} of ${room.gallery.length}`}
+                      />
+                    ))}
+                  </div>
+                  <span className={styles.mobilePhotoCounter}>
+                    {activePhotoIndex + 1} / {room.gallery.length}
+                  </span>
                 </div>
               </div>
 

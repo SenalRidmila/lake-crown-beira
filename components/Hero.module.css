@@ -284,23 +284,90 @@
 }
 
 @media (max-width: 992px) {
+  .heroSection {
+    padding: 36px 0 60px;
+  }
   .heroGrid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+  .bookingStrip {
+    transform: none;
   }
   .stripDivider {
     display: none;
   }
+  .stripForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
   .stripField {
-    min-width: 45%;
+    min-width: 0;
   }
   .stripSubmitBtn {
+    grid-column: 1 / -1;
     width: 100%;
   }
 }
 
 @media (max-width: 600px) {
-  .stripField {
-    min-width: 100%;
+  .heroSection {
+    padding: 24px 0 42px;
+  }
+  .mainTitle {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+  .tagline {
+    font-size: 1.12rem;
+    margin-bottom: 14px;
+  }
+  .description {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .heroBadges {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .badgeItem {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+  }
+  .heroCtaGroup {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .btnHeroPrimary,
+  .btnHeroSecondary {
+    width: 100%;
+    padding: 13px 20px;
+  }
+  .heroImageFrame {
+    border-radius: var(--radius-md);
+    border-width: 2px;
+  }
+  .imageFloatingBadge {
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+  }
+  .floatingLocation {
+    font-size: 0.84rem;
+  }
+  .bookingStrip {
+    padding: 16px 14px;
+  }
+  .stripInput,
+  .stripSelect {
+    font-size: 16px;
+    padding: 10px 10px;
+    width: 100%;
+  }
+  .stripFieldFull {
+    grid-column: 1 / -1;
   }
 }

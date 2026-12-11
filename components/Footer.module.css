@@ -125,12 +125,19 @@
 .brandTitleWrap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
-.brandCrown {
-  font-size: 20px;
+.footerLogo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover;
+  border: 1.5px solid var(--color-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
 }
 
 .brandName {
@@ -264,14 +271,46 @@
 }
 
 @media (max-width: 640px) {
+  .topBanner {
+    padding: 22px 0;
+  }
   .bannerContainer {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .bannerIconCircle {
+    width: 42px;
+    height: 42px;
+  }
+  .bannerMainText {
+    font-size: 0.88rem;
+    word-break: break-word;
+  }
+  .mainContent {
+    padding: 40px 16px 28px;
   }
   .columnsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 18px;
+    margin-bottom: 32px;
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+  .linksCol:last-child {
+    grid-column: 1 / -1;
+  }
+  .colTitle {
+    margin-bottom: 12px;
+    font-size: 0.98rem;
   }
   .bottomBar {
     flex-direction: column;
     text-align: center;
+    gap: 10px;
+  }
+  .bottomLinks {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

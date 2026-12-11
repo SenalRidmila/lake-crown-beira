@@ -132,15 +132,53 @@
 }
 
 @media (max-width: 768px) {
+  .amenitiesSection {
+    padding: 56px 0;
+  }
+  .categoryTabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -16px 24px;
+    padding: 2px 16px 6px;
+    gap: 8px;
+  }
+  .categoryTabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabBtn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+  }
   .categoryPanel {
-    padding: 24px;
+    padding: 22px 16px;
+    border-radius: var(--radius-md);
   }
   .itemsGrid {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .itemCard {
+    padding: 12px 14px;
+  }
+  .itemCard:hover {
+    transform: none;
+  }
+  .itemText {
+    font-size: 0.88rem;
   }
   .panelHeader {
     flex-direction: column;
     text-align: center;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+  .panelTitle {
+    font-size: 1.25rem;
   }
 }

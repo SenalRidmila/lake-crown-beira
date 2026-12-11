@@ -56,6 +56,8 @@ export default function FaqSection() {
               <div
                 key={idx}
                 className={`${styles.accordionItem} ${isOpen ? styles.itemOpen : ''}`}
+                data-card-reveal=""
+                style={{ '--card-delay': `${idx * 55}ms` }}
               >
                 <button
                   type="button"

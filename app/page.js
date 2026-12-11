@@ -18,6 +18,7 @@ import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import RoomDetailModal from '@/components/RoomDetailModal';
 import CookieBanner from '@/components/CookieBanner';
+import CardScrollReveal from '@/components/CardScrollReveal';
 
 export default function Home() {
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -89,6 +90,8 @@ export default function Home() {
           forceOpen={cookieModalForceOpen}
           onCloseForce={() => setCookieModalForceOpen(false)}
         />
+        {/* Simple Scroll-Reveal Card Animations */}
+        <CardScrollReveal />
       </div>
     </CurrencyProvider>
   );

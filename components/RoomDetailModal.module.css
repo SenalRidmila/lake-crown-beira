@@ -3,7 +3,7 @@
   border-radius: var(--radius-lg);
   max-width: 680px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 92dvh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border);
@@ -12,12 +12,16 @@
 }
 
 .header {
-  padding: 22px 26px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 20px 24px;
   background: #0f2d24;
   color: #ffffff;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
   border-bottom: 2px solid var(--color-gold);
 }
 
@@ -83,6 +87,49 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.slideNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 38, 30, 0.65);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slideNavBtn:hover {
+  background: var(--color-gold);
+  color: #0c261e;
+}
+
+.slidePrevBtn {
+  left: 10px;
+}
+
+.slideNextBtn {
+  right: 10px;
+}
+
+.photoCounter {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(12, 38, 30, 0.78);
+  border: 1px solid rgba(197, 157, 95, 0.45);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
 }
 
 .thumbnailsRow {
@@ -215,10 +262,37 @@
 }
 
 @media (max-width: 600px) {
+  .modalCard {
+    border-radius: var(--radius-md);
+  }
+  .header {
+    padding: 16px;
+  }
+  .title {
+    font-size: 1.08rem;
+  }
+  .body {
+    padding: 16px;
+    gap: 16px;
+  }
   .specsRow {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .specBox {
+    justify-content: flex-start;
+    padding: 10px 12px;
   }
   .featuresGrid {
     grid-template-columns: 1fr;
+  }
+  .footer {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .footer button {
+    width: 100%;
   }
 }

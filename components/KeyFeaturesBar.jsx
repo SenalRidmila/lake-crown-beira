@@ -50,7 +50,7 @@ export default function KeyFeaturesBar() {
     <section className={styles.featuresSection} aria-label="Key Features">
       <div className={`container ${styles.container}`}>
         <div className={styles.featuresGrid}>
-          {FEATURES.map((item) => {
+          {FEATURES.map((item, idx) => {
             const IconComponent = item.icon;
             const isSelected = selectedFeature?.id === item.id;
 
@@ -59,6 +59,8 @@ export default function KeyFeaturesBar() {
                 key={item.id}
                 onClick={() => setSelectedFeature(isSelected ? null : item)}
                 className={`${styles.featureCard} ${isSelected ? styles.cardActive : ''}`}
+                data-card-reveal=""
+                style={{ '--card-delay': `${idx * 55}ms` }}
                 id={`feature-btn-${item.id}`}
                 type="button"
                 aria-expanded={isSelected}

@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronUp, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, Sparkles, CheckCircle2 } from 'lucide-react';
+import MobileCarouselControls from './MobileCarouselControls';
+import useMobileAutoSlider from './useMobileAutoSlider';
 import styles from './AboutSection.module.css';
 
 const ROOM_PREVIEWS = [
@@ -37,6 +39,11 @@ const ROOM_PREVIEWS = [
 
 export default function AboutSection({ onSelectImage }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { sliderRef, activeSlide, scrollToSlide, handleScroll, pauseProps } =
+    useMobileAutoSlider({
+      itemCount: ROOM_PREVIEWS.length,
+      intervalMs: 3600,
+    });
 
   return (
     <section id="about" className={styles.aboutSection}>
@@ -96,14 +103,29 @@ export default function AboutSection({ onSelectImage }) {
             </button>
           </div>
 
-          {/* Right Column: 4 Room Photos Grid matching original design */}
+          {/* Right Column: 4 Room Photos Grid (Desktop) / Auto-Slide Carousel (Mobile) */}
           <div className={styles.photosCol}>
-            <div className={styles.photosGrid}>
-              {ROOM_PREVIEWS.map((item) => (
+            <div
+              ref={sliderRef}
+              onScroll={handleScroll}
+              {...pauseProps}
+              className={styles.photosGrid}
+            >
+              {ROOM_PREVIEWS.map((item, idx) => (
                 <div
                   key={item.id}
-                  className={styles.photoCard}
+                  className={`${styles.photoCard} ${
+                    idx === activeSlide ? styles.slideActive : styles.slideInactive
+                  }`}
+                  data-card-reveal=""
+                  style={{ '--card-delay': `${idx * 80}ms` }}
                   onClick={() => onSelectImage && onSelectImage(item.image, item.name)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      if (onSelectImage) onSelectImage(item.image, item.name);
+                    }
+                  }}
                   role="button"
                   tabIndex={0}
                   id={`about-card-${item.id}`}
@@ -126,6 +148,13 @@ export default function AboutSection({ onSelectImage }) {
                 </div>
               ))}
             </div>
+
+            <MobileCarouselControls
+              count={ROOM_PREVIEWS.length}
+              activeIndex={activeSlide}
+              onSelect={scrollToSlide}
+              label="Swipe rooms"
+            />
           </div>
         </div>
       </div>

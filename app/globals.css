@@ -24,8 +24,8 @@
   --color-border-light: #efebe2;
   --color-border-gold: rgba(197, 157, 95, 0.4);
 
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   
   --shadow-sm: 0 2px 8px rgba(12, 38, 30, 0.05);
   --shadow-md: 0 8px 24px rgba(12, 38, 30, 0.08);
@@ -60,7 +60,15 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-wrapper {
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Custom Scrollbar */
@@ -284,6 +292,36 @@ button, input, select, textarea {
   animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Simple Card Scroll-Reveal Animation (Mobile & Desktop) */
+@keyframes cardRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+}
+
+[data-reveal-state="shown"] {
+  animation: cardRevealIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-state="pending"],
+  [data-reveal-state="shown"] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 /* Modals Backdrops */
 .modal-overlay {
   position: fixed;
@@ -304,7 +342,7 @@ button, input, select, textarea {
   border-radius: var(--radius-md);
   max-width: 600px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border);
@@ -315,12 +353,41 @@ button, input, select, textarea {
 /* Responsive utilities */
 @media (max-width: 768px) {
   html {
-    scroll-padding-top: 76px;
+    scroll-padding-top: 72px;
   }
   .container {
     padding: 0 16px;
   }
   .section-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
+  }
+  .section-tagline {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .section-tagline::before,
+  .section-tagline::after {
+    width: 16px;
+  }
+  .section-title {
+    font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+    margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .btn {
+    padding: 12px 20px;
+    font-size: 0.86rem;
+    min-height: 44px;
+  }
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .modal-content {
+    max-height: 92dvh;
   }
 }

@@ -43,6 +43,15 @@
   transition: transform var(--transition-smooth);
 }
 
+.desktopImage {
+  display: block;
+}
+
+.mobilePhotoSlider,
+.mobileSliderOverlay {
+  display: none;
+}
+
 .roomCard:hover .roomImage {
   transform: scale(1.06);
 }
@@ -202,8 +211,101 @@
   }
 }
 
+@media (max-width: 768px) {
+  .accommodationSection {
+    padding: 56px 0;
+  }
+  .desktopImage {
+    display: none;
+  }
+  .mobilePhotoSlider {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mobilePhotoSlider::-webkit-scrollbar {
+    display: none;
+  }
+  .mobileSlide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  .roomCard:active {
+    transform: scale(0.992);
+  }
+  .roomCard:hover .roomImage {
+    transform: none;
+  }
+  .mobileSliderOverlay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 14px 10px;
+    background: linear-gradient(180deg, transparent 0%, rgba(12, 38, 30, 0.78) 100%);
+    pointer-events: none;
+  }
+  .mobileDots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+  .mobileDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .mobileDotActive {
+    width: 20px;
+    background: var(--color-gold-light);
+  }
+  .mobilePhotoCounter {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(12, 38, 30, 0.75);
+    border: 1px solid rgba(197, 157, 95, 0.45);
+    padding: 3px 9px;
+    border-radius: var(--radius-full);
+  }
+  .roomBody {
+    padding: 20px 16px;
+  }
+  .roomTitle {
+    font-size: 1.25rem;
+  }
+  .roomTag {
+    font-size: 0.62rem;
+    padding: 4px 8px;
+    max-width: calc(100% - 90px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 @media (max-width: 540px) {
   .featuresList {
     grid-template-columns: 1fr;
+  }
+  .cardActions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

@@ -97,7 +97,7 @@ export default function Hero({ onOpenBooking }) {
           </div>
 
           {/* Right Column: Hero Visual Frame */}
-          <div className={styles.heroVisualWrap}>
+          <div className={styles.heroVisualWrap} data-card-reveal="">
             <div className={styles.heroImageFrame}>
               <div className={styles.imageOverlayGradient} />
               <img
@@ -114,7 +114,7 @@ export default function Hero({ onOpenBooking }) {
         </div>
 
         {/* Quick Check-in / Booking Availability Strip */}
-        <div className={styles.bookingStrip}>
+        <div className={styles.bookingStrip} data-card-reveal="" style={{ '--card-delay': '120ms' }}>
           <form onSubmit={handleQuickSearch} className={styles.stripForm}>
             <div className={styles.stripField}>
               <label htmlFor="hero-check-in" className={styles.stripLabel}>
@@ -152,7 +152,7 @@ export default function Hero({ onOpenBooking }) {
 
             <div className={styles.stripDivider} />
 
-            <div className={styles.stripField}>
+            <div className={`${styles.stripField} ${styles.stripFieldFull}`}>
               <label htmlFor="hero-guests" className={styles.stripLabel}>
                 <Users size={14} className={styles.fieldIcon} />
                 <span>GUESTS</span>
@@ -173,7 +173,7 @@ export default function Hero({ onOpenBooking }) {
 
             <div className={styles.stripDivider} />
 
-            <div className={styles.stripField}>
+            <div className={`${styles.stripField} ${styles.stripFieldFull}`}>
               <label htmlFor="hero-suite" className={styles.stripLabel}>
                 <Home size={14} className={styles.fieldIcon} />
                 <span>ACCOMMODATION</span>

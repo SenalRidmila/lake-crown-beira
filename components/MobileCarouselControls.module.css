@@ -1,0 +1,96 @@
+/* Mobile-only slider controls: hidden on desktop */
+.controlsWrap {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .controlsWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .hintRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .arrowBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .arrowBtn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .arrowBtn:not(:disabled):active {
+    background: var(--color-primary-dark);
+    color: var(--color-gold-light);
+    border-color: var(--color-gold);
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(20, 61, 48, 0.22);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .dotActive {
+    width: 24px;
+    background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold));
+  }
+
+  .counterText {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  /* Dark overlay variant (e.g., on top of photos) */
+  .darkWrap .arrowBtn {
+    background: rgba(12, 38, 30, 0.75);
+    border-color: rgba(197, 157, 95, 0.45);
+    color: #ffffff;
+  }
+
+  .darkWrap .dot {
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .darkWrap .dotActive {
+    background: var(--color-gold-light);
+  }
+
+  .darkWrap .counterText {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}

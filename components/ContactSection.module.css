@@ -212,14 +212,42 @@
 @media (max-width: 992px) {
   .contactGrid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
 @media (max-width: 600px) {
+  .contactSection {
+    padding: 56px 0;
+  }
+  .infoCol {
+    gap: 14px;
+  }
+  .infoCard {
+    padding: 18px 16px;
+  }
+  .infoCard:hover {
+    transform: none;
+  }
+  .cardValue {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
   .formRow {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .formWrapper {
-    padding: 24px 18px;
+    padding: 22px 16px;
+    border-radius: var(--radius-md);
+  }
+  .formHeading {
+    font-size: 1.25rem;
+  }
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+    padding: 12px 12px;
   }
 }

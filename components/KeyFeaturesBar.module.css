@@ -158,15 +158,31 @@
 }
 
 @media (max-width: 600px) {
+  .featuresSection {
+    padding: 26px 0;
+  }
   .featuresGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
   .featureCard {
-    padding: 14px 8px;
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .featureCard:hover {
+    transform: none;
   }
   .iconWrap {
     width: 38px;
     height: 38px;
+  }
+  .featureTitle {
+    font-size: 0.72rem;
+  }
+  .detailBox {
+    padding: 14px 16px;
+  }
+  .detailDescription {
+    font-size: 0.88rem;
   }
 }

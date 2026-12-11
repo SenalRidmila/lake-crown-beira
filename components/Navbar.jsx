@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Calendar, Phone } from 'lucide-react';
+import { Menu, X, Calendar, Phone, Globe } from 'lucide-react';
+import { useCurrency } from './CurrencyContext';
+import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import styles from './Navbar.module.css';
 
 const NAV_ITEMS = [
@@ -15,9 +17,20 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ onOpenBooking }) {
+  const { currency, changeCurrency, currencies } = useCurrency();
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Lock background scrolling when mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
 
   // Scroll detection for sticky header styling & active section highlight
   useEffect(() => {
@@ -86,13 +99,11 @@ export default function Navbar({ onOpenBooking }) {
           className={styles.brand}
           id="navbar-logo-link"
         >
-          <div className={styles.logoBadge}>
-            <div className={styles.logoInnerRing}>
-              <span className={styles.logoCrown}>👑</span>
-              <span className={styles.logoAcronym}>LCB</span>
-              <span className={styles.logoSubtext}>LAKE CROWN</span>
-            </div>
-          </div>
+          <img
+            src="/images/logo.png"
+            alt="Lake Crown Beira Logo"
+            className={styles.logoImg}
+          />
           <div className={styles.brandTitleWrap}>
             <span className={styles.brandName}>LAKE CROWN</span>
             <span className={styles.brandSub}>BEIRA • COLOMBO</span>
@@ -137,15 +148,46 @@ export default function Navbar({ onOpenBooking }) {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={styles.mobileToggle}
             aria-label="Toggle mobile menu"
+            aria-expanded={mobileMenuOpen}
             id="mobile-menu-toggle-btn"
           >
-            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
+      {/* Mobile Drawer Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          className={styles.mobileBackdrop}
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile Menu Drawer */}
       <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileOpen : ''}`}>
+        {/* Mobile Currency Selector (TopBar is hidden on small screens) */}
+        <div className={styles.mobileCurrencyWrap}>
+          <div className={styles.mobileCurrencyHeader}>
+            <Globe size={14} className={styles.mobileCurrencyIcon} />
+            <span>CURRENCY</span>
+          </div>
+          <div className={styles.mobileCurrencyPills} role="group" aria-label="Select currency">
+            {Object.keys(currencies).map((curr) => (
+              <button
+                key={curr}
+                type="button"
+                onClick={() => changeCurrency(curr)}
+                className={`${styles.mobileCurrencyPill} ${currency === curr ? styles.mobileCurrencyActive : ''
+                  }`}
+              >
+                {curr}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <ul className={styles.mobileNavList}>
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -169,7 +211,7 @@ export default function Navbar({ onOpenBooking }) {
               onOpenBooking();
             }}
             className="btn btn-gold"
-            style={{ width: '100%', marginBottom: '12px' }}
+            style={{ width: '100%' }}
           >
             <Calendar size={18} />
             <span>BOOK YOUR STAY</span>
@@ -182,6 +224,39 @@ export default function Navbar({ onOpenBooking }) {
             <Phone size={16} />
             <span>CALL 076 641 8199</span>
           </a>
+
+          <div className={styles.mobileSocialRow}>
+            <span className={styles.mobileSocialLabel}>Follow Lake Crown Beira</span>
+            <div className={styles.mobileSocialIcons}>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.mobileSocialLink}
+                aria-label="Facebook"
+              >
+                <FacebookIcon size={16} />
+              </a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.mobileSocialLink}
+                aria-label="Instagram"
+              >
+                <InstagramIcon size={16} />
+              </a>
+              <a
+                href={SOCIAL_LINKS.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.mobileSocialLink}
+                aria-label="TikTok"
+              >
+                <TikTokIcon size={16} />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </header>

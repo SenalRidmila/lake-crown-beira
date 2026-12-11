@@ -79,14 +79,25 @@
 }
 
 @media (max-width: 640px) {
+  .faqSection {
+    padding: 56px 0;
+  }
+  .accordionWrap {
+    gap: 10px;
+  }
   .questionBtn {
-    padding: 16px 18px;
+    padding: 15px 16px;
+    gap: 10px;
   }
   .questionText {
-    font-size: 0.95rem;
-    gap: 8px;
+    font-size: 0.94rem;
+    gap: 10px;
   }
   .answerBox {
-    padding: 0 18px 18px 44px;
+    padding: 0 16px 16px 16px;
+  }
+  .answerText {
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 }
