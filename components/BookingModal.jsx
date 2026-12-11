@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import {
   X,
   Calendar,
@@ -158,9 +159,13 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
         {/* Header */}
         <div className={styles.modalHeader}>
           <div className={styles.headerTitleWrap}>
-            <img
+            <Image
               src="/images/logo.png"
               alt="Lake Crown Beira"
+              width={44}
+              height={44}
+              quality={80}
+              sizes="44px"
               className={styles.modalLogo}
             />
             <div>

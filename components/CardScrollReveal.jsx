@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 
+const REVEAL_SELECTOR = '[data-card-reveal], [data-text-reveal], [data-image-reveal]';
+
 export default function CardScrollReveal() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -12,7 +14,7 @@ export default function CardScrollReveal() {
     };
 
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      document.querySelectorAll('[data-card-reveal]').forEach(revealElement);
+      document.querySelectorAll(REVEAL_SELECTOR).forEach(revealElement);
       return;
     }
 
@@ -27,16 +29,18 @@ export default function CardScrollReveal() {
           }
         });
       },
-      { threshold: 0.01, rootMargin: '40px 0px 40px 0px' }
+      { threshold: 0.01, rootMargin: '50px 0px 50px 0px' }
     );
 
     const checkAndRegister = () => {
       const vh = window.innerHeight || 800;
       document
-        .querySelectorAll('[data-card-reveal]:not([data-reveal-state="shown"])')
+        .querySelectorAll(
+          '[data-card-reveal]:not([data-reveal-state="shown"]), [data-text-reveal]:not([data-reveal-state="shown"]), [data-image-reveal]:not([data-reveal-state="shown"])'
+        )
         .forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= vh + 40 && rect.bottom >= -40) {
+          if (rect.top <= vh + 50 && rect.bottom >= -50) {
             revealElement(el);
             observer.unobserve(el);
           } else if (!observed.has(el)) {
@@ -62,7 +66,7 @@ export default function CardScrollReveal() {
       mutationObserver.disconnect();
       window.removeEventListener('scroll', checkAndRegister);
       window.removeEventListener('resize', checkAndRegister);
-      // Clean up pending state so unmount/StrictMode never leaves cards invisible
+      // Clean up pending state so unmount/StrictMode never leaves any element invisible
       document.querySelectorAll('[data-reveal-state="pending"]').forEach((el) => {
         el.removeAttribute('data-reveal-state');
       });

@@ -100,7 +100,7 @@ export default function AmenitiesSection() {
     <section id="amenities" className={styles.amenitiesSection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">EVERYTHING YOU NEED</span>
           <h2 className="section-title">Premium Stay Amenities</h2>
           <p className="section-subtitle">

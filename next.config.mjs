@@ -17,6 +17,14 @@ const cspHeader = `
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // Security: Remove X-Powered-By
+  compress: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 80, 85],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [44, 56, 70, 96, 128, 256, 384],
+    minimumCacheTTL: 2592000,
+  },
   experimental: {
     agentUpgrade: 'security',
   },

@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Bed, Users, Check, ArrowRight, Eye, Star } from 'lucide-react';
+import Image from 'next/image';
+import { Bed, Users, Check, ArrowRight, Eye } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import useMobileAutoSlider from './useMobileAutoSlider';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './AccommodationSection.module.css';
 
 export const ROOMS_DATA = [
@@ -23,7 +25,7 @@ export const ROOMS_DATA = [
     ],
     capacity: 'Up to 5 Guests',
     beds: 'Comfortable Beds + Second Bed Arrangement + Living Sofa',
-    rating: '4.98',
+
     description:
       'The entire private residence reserved exclusively for you. Includes both air-conditioned bedrooms, comfortable living area, dining area, fully equipped modern kitchen, and modern bathroom overlooking Beira Lake & Colombo Lotus Tower.',
     features: [
@@ -58,7 +60,7 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
     <section id="accommodation" className={styles.accommodationSection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">STAY IN COLOMBO</span>
           <h2 className="section-title">Our Accommodation</h2>
           <p className="section-subtitle">
@@ -78,9 +80,14 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
             >
               {/* Image Header with Tag & Badge (Desktop static / Mobile auto-slide gallery) */}
               <div className={styles.roomImageWrap}>
-                <img
+                <Image
                   src={room.image}
-                  alt={room.name}
+                  alt={`${room.name} — Beira Lake Colombo 02`}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 900px) 94vw, 500px"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
                   className={`${styles.roomImage} ${styles.desktopImage}`}
                 />
 
@@ -92,10 +99,19 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
                   aria-label="Swipe residence photos"
                 >
                   {room.gallery.map((photoSrc, idx) => (
-                    <div key={photoSrc} className={styles.mobileSlide}>
-                      <img
+                    <div
+                      key={photoSrc}
+                      className={`${styles.mobileSlide} ${idx === activePhotoIndex ? styles.mobileSlideActive : ''
+                        }`}
+                    >
+                      <Image
                         src={photoSrc}
-                        alt={`${room.name} - Photo ${idx + 1}`}
+                        alt={`${room.name} — Photo ${idx + 1}`}
+                        fill
+                        quality={80}
+                        sizes="(max-width: 768px) 94vw, 1px"
+                        placeholder="blur"
+                        blurDataURL={BLUR_DATA_URL}
                         className={styles.roomImage}
                       />
                     </div>
@@ -103,10 +119,6 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
                 </div>
 
                 <span className={styles.roomTag}>{room.tag}</span>
-                <div className={styles.ratingBadge}>
-                  <Star size={13} fill="currentColor" className={styles.starIcon} />
-                  <span>{room.rating}</span>
-                </div>
 
                 <div className={styles.mobileSliderOverlay}>
                   <div className={styles.mobileDots}>
@@ -115,9 +127,8 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
                         key={idx}
                         type="button"
                         onClick={() => scrollMobileGalleryTo(idx)}
-                        className={`${styles.mobileDot} ${
-                          idx === activePhotoIndex ? styles.mobileDotActive : ''
-                        }`}
+                        className={`${styles.mobileDot} ${idx === activePhotoIndex ? styles.mobileDotActive : ''
+                          }`}
                         aria-label={`View photo ${idx + 1} of ${room.gallery.length}`}
                       />
                     ))}

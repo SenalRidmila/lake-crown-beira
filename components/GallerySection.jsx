@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import MobileCarouselControls from './MobileCarouselControls';
 import useMobileAutoSlider from './useMobileAutoSlider';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './GallerySection.module.css';
 
 export const GALLERY_ITEMS = [
@@ -147,7 +149,7 @@ export default function GallerySection() {
     <section id="gallery" className={styles.gallerySection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">PHOTO TOUR</span>
           <h2 className="section-title">Experience Lake Crown Beira</h2>
           <p className="section-subtitle">
@@ -197,7 +199,20 @@ export default function GallerySection() {
                 tabIndex={0}
                 id={`gallery-item-${item.id}`}
               >
-                <img src={item.src} alt={item.title} className={styles.galleryImg} />
+                <Image
+                  src={item.src}
+                  alt={`Lake Crown Beira Colombo — ${item.title}`}
+                  fill
+                  quality={80}
+                  sizes={
+                    idx === 0
+                      ? '(max-width: 768px) 86vw, (max-width: 900px) 96vw, 66vw'
+                      : '(max-width: 768px) 86vw, (max-width: 900px) 48vw, 32vw'
+                  }
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  className={styles.galleryImg}
+                />
                 <div className={styles.overlay}>
                   <div className={styles.zoomCircle}>
                     <ZoomIn size={20} className={styles.zoomIcon} />
@@ -262,9 +277,14 @@ export default function GallerySection() {
               onTouchStart={handleLightboxTouchStart}
               onTouchEnd={handleLightboxTouchEnd}
             >
-              <img
+              <Image
                 src={filteredItems[lightboxIndex].src}
                 alt={filteredItems[lightboxIndex].title}
+                fill
+                quality={85}
+                sizes="(max-width: 768px) 96vw, 1000px"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 className={styles.lightboxImage}
               />
             </div>

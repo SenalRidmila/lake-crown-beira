@@ -62,10 +62,8 @@
 }
 
 .galleryImg {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-smooth);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .galleryCard:hover .galleryImg {
@@ -75,9 +73,10 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(12, 38, 30, 0.9) 100%);
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 36%, rgba(12, 38, 30, 0.9) 100%);
   opacity: 0;
-  transition: opacity var(--transition-normal);
+  transition: opacity 0.4s ease;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -85,8 +84,10 @@
   color: #ffffff;
 }
 
-.galleryCard:hover .overlay {
-  opacity: 1;
+.itemTitle,
+.itemCaption {
+  transform: translateY(10px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .zoomCircle {
@@ -102,6 +103,21 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.galleryCard:hover .overlay {
+  opacity: 1;
+}
+
+.galleryCard:hover .itemTitle,
+.galleryCard:hover .itemCaption {
+  transform: translateY(0);
+}
+
+.galleryCard:hover .zoomCircle {
+  transform: scale(1);
 }
 
 .itemTitle {
@@ -186,17 +202,14 @@
 }
 
 .lightboxImageWrap {
+  position: relative;
   width: 100%;
-  max-height: 70vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 66vh;
+  max-height: 620px;
   background: #061510;
 }
 
 .lightboxImage {
-  max-height: 70vh;
-  width: 100%;
   object-fit: contain;
 }
 
@@ -230,6 +243,11 @@
   font-size: 0.92rem;
   color: #d8e2dc;
   line-height: 1.5;
+}
+
+@keyframes mobileKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
 }
 
 @media (max-width: 900px) {
@@ -304,7 +322,10 @@
     transform: scale(1);
     opacity: 1 !important;
     border-color: rgba(197, 157, 95, 0.7);
-    box-shadow: 0 12px 28px rgba(12, 38, 30, 0.22);
+    box-shadow: 0 14px 30px rgba(12, 38, 30, 0.24);
+  }
+  .slideActive .galleryImg {
+    animation: mobileKenBurns 4.2s ease-out forwards;
   }
   .galleryCard:active {
     transform: scale(0.98);
@@ -317,7 +338,12 @@
     background: linear-gradient(180deg, transparent 42%, rgba(12, 38, 30, 0.9) 100%);
     padding: 16px;
   }
+  .itemTitle,
+  .itemCaption {
+    transform: translateY(0);
+  }
   .zoomCircle {
+    transform: scale(1);
     width: 34px;
     height: 34px;
     top: 12px;
@@ -338,10 +364,8 @@
     border-radius: var(--radius-md);
   }
   .lightboxImageWrap {
-    max-height: 60dvh;
-  }
-  .lightboxImage {
-    max-height: 60dvh;
+    height: 54dvh;
+    max-height: 460px;
   }
   .lightboxInfo {
     padding: 16px 18px;

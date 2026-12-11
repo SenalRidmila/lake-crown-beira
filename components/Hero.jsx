@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Calendar, Users, Home, Sparkles, ArrowRight, ShieldCheck, Star } from 'lucide-react';
+import { Calendar, Users, Home, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './Hero.module.css';
 
 export default function Hero({ onOpenBooking }) {
@@ -66,10 +67,6 @@ export default function Hero({ onOpenBooking }) {
 
             <div className={styles.heroBadges}>
               <div className={styles.badgeItem}>
-                <Star size={15} className={styles.badgeStar} fill="currentColor" />
-                <span>4.9 / 5 Guest Rating</span>
-              </div>
-              <div className={styles.badgeItem}>
                 <ShieldCheck size={16} className={styles.badgeIcon} />
                 <span>Verified Colombo Superhost</span>
               </div>
@@ -97,12 +94,19 @@ export default function Hero({ onOpenBooking }) {
           </div>
 
           {/* Right Column: Hero Visual Frame */}
-          <div className={styles.heroVisualWrap} data-card-reveal="">
+          <div className={styles.heroVisualWrap}>
             <div className={styles.heroImageFrame}>
               <div className={styles.imageOverlayGradient} />
-              <img
+              <Image
                 src="/images/hero-beira-lake.jpeg"
-                alt="Lake Crown Beira - Luxury lakeside stay in Colombo overlooking Lotus Tower"
+                alt="Lake Crown Beira — 2-bedroom lakeside serviced apartment in Colombo 02 overlooking Beira Lake and Lotus Tower"
+                fill
+                preload
+                fetchPriority="high"
+                quality={85}
+                sizes="(max-width: 992px) 94vw, 50vw"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 className={styles.heroImage}
               />
               <div className={styles.imageFloatingBadge}>

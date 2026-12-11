@@ -7,6 +7,7 @@ const CurrencyContext = createContext();
 const STORAGE_KEY = 'lcb_currency_v2';
 const RATES_CACHE_KEY = 'lcb_live_rates_v1';
 const listeners = new Set();
+let memoryCurrency = null;
 
 const CURRENCY_META = {
   USD: { symbol: '$', label: 'USD ($)' },
@@ -35,12 +36,17 @@ function subscribe(callback) {
 }
 
 function getSnapshot() {
+  if (memoryCurrency && CURRENCY_META[memoryCurrency]) {
+    return memoryCurrency;
+  }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved && CURRENCY_META[saved] ? saved : 'USD';
-  } catch {
-    return 'USD';
-  }
+    if (saved && CURRENCY_META[saved]) {
+      memoryCurrency = saved;
+      return saved;
+    }
+  } catch {}
+  return 'USD';
 }
 
 function getServerSnapshot() {
@@ -120,6 +126,7 @@ export function CurrencyProvider({ children }) {
 
   const changeCurrency = (curr) => {
     if (CURRENCY_META[curr]) {
+      memoryCurrency = curr;
       try {
         window.localStorage.setItem(STORAGE_KEY, curr);
       } catch {}

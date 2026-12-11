@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { ChevronDown, ChevronUp, Sparkles, CheckCircle2 } from 'lucide-react';
 import MobileCarouselControls from './MobileCarouselControls';
 import useMobileAutoSlider from './useMobileAutoSlider';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './AboutSection.module.css';
 
 const ROOM_PREVIEWS = [
@@ -50,7 +52,7 @@ export default function AboutSection({ onSelectImage }) {
       <div className={`container ${styles.container}`}>
         <div className={styles.aboutGrid}>
           {/* Left Column: Welcome text and Read More */}
-          <div className={styles.textCol}>
+          <div className={styles.textCol} data-text-reveal="">
             <div className={styles.badgeLine}>
               <span className={styles.welcomeTag}>WELCOME TO</span>
             </div>
@@ -131,9 +133,14 @@ export default function AboutSection({ onSelectImage }) {
                   id={`about-card-${item.id}`}
                 >
                   <div className={styles.imageWrap}>
-                    <img
+                    <Image
                       src={item.image}
-                      alt={`Lake Crown Beira ${item.name}`}
+                      alt={`Lake Crown Beira Colombo — ${item.name} (${item.tag})`}
+                      fill
+                      quality={80}
+                      sizes="(max-width: 768px) 82vw, (max-width: 992px) 48vw, 26vw"
+                      placeholder="blur"
+                      blurDataURL={BLUR_DATA_URL}
                       className={styles.roomImage}
                     />
                     <div className={styles.cardOverlay}>

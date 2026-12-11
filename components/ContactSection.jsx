@@ -118,7 +118,7 @@ export default function ContactSection() {
     <section id="contact" className={styles.contactSection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">GET IN TOUCH</span>
           <h2 className="section-title">Contact & Reservations</h2>
           <p className="section-subtitle">
@@ -203,10 +203,7 @@ export default function ContactSection() {
           <div className={styles.formCol}>
             <div className={styles.formWrapper} data-card-reveal="" style={{ '--card-delay': '120ms' }}>
               <div className={styles.formHeader}>
-                <div className={styles.securityBadge}>
-                  <ShieldCheck size={16} className={styles.shieldIcon} />
-                  <span>SSL Encrypted & Secure Transmission</span>
-                </div>
+
                 <h3 className={styles.formHeading}>Send Direct Reservation Inquiry</h3>
                 <p className={styles.formSubtext}>
                   Best rate guarantee when booking directly with Lake Crown Beira.
@@ -216,9 +213,8 @@ export default function ContactSection() {
               {/* Status Banner */}
               {status.type && (
                 <div
-                  className={`${styles.statusBanner} ${
-                    status.type === 'success' ? styles.statusSuccess : styles.statusError
-                  }`}
+                  className={`${styles.statusBanner} ${status.type === 'success' ? styles.statusSuccess : styles.statusError
+                    }`}
                   role="alert"
                 >
                   {status.type === 'success' ? (

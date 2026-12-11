@@ -11,7 +11,7 @@ export default function GoogleMapSection() {
     <section className={styles.mapSection} aria-label="Location & Map">
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">PRIME WATERFRONT LOCATION</span>
           <h2 className="section-title">Find Us by Beira Lake</h2>
           <p className="section-subtitle">

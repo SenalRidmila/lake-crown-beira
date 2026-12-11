@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { MapPin, Navigation, Clock, ExternalLink } from 'lucide-react';
 import MobileCarouselControls from './MobileCarouselControls';
 import useMobileAutoSlider from './useMobileAutoSlider';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './AttractionsSection.module.css';
 
 const ATTRACTIONS = [
@@ -65,7 +67,7 @@ export default function AttractionsSection() {
     <section id="attractions" className={styles.attractionsSection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">EXPLORE COLOMBO</span>
           <h2 className="section-title">Nearby Landmarks & Attractions</h2>
           <p className="section-subtitle">
@@ -93,9 +95,14 @@ export default function AttractionsSection() {
                 id={`attraction-${spot.id}`}
               >
                 <div className={styles.imageWrap}>
-                  <img
+                  <Image
                     src={spot.image}
-                    alt={spot.title}
+                    alt={`${spot.title} — near Lake Crown Beira Colombo`}
+                    fill
+                    quality={80}
+                    sizes="(max-width: 768px) 84vw, (max-width: 1200px) 48vw, 24vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
                     className={styles.spotImage}
                     style={spot.imagePosition ? { objectPosition: spot.imagePosition } : undefined}
                   />

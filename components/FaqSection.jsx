@@ -39,7 +39,7 @@ export default function FaqSection() {
     <section id="faqs" className={styles.faqSection}>
       <div className="container">
         {/* Section Header */}
-        <div className="section-header">
+        <div className="section-header" data-text-reveal="">
           <span className="section-tagline">GOT QUESTIONS?</span>
           <h2 className="section-title">Frequently Asked Questions</h2>
           <p className="section-subtitle">

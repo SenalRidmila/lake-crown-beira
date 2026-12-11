@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Bed, Users, CheckCircle, ArrowRight, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
+import { X, Bed, Users, CheckCircle, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
+import { BLUR_DATA_URL } from './imageBlur';
 import styles from './RoomDetailModal.module.css';
 
 export default function RoomDetailModal({ room, onClose, onBookRoom }) {
@@ -79,9 +81,14 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <img
+              <Image
                 src={gallery[safeIndex]}
                 alt={`${room.name} - Photo ${safeIndex + 1}`}
+                fill
+                quality={85}
+                sizes="(max-width: 680px) 94vw, 640px"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 className={styles.mainImage}
               />
               {gallery.length > 1 && (
@@ -119,7 +126,14 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
                       safeIndex === idx ? styles.thumbActive : ''
                     }`}
                   >
-                    <img src={thumb} alt={`Thumbnail ${idx + 1}`} />
+                    <Image
+                      src={thumb}
+                      alt={`Thumbnail ${idx + 1}`}
+                      fill
+                      quality={75}
+                      sizes="70px"
+                      style={{ objectFit: 'cover' }}
+                    />
                   </button>
                 ))}
               </div>
@@ -135,10 +149,6 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
             <div className={styles.specBox}>
               <Bed size={16} className={styles.specIcon} />
               <span>{room.beds}</span>
-            </div>
-            <div className={styles.specBox}>
-              <Star size={16} fill="#f59e0b" color="#f59e0b" />
-              <span>{room.rating} Rating</span>
             </div>
           </div>
 

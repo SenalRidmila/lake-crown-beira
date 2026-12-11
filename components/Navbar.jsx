@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Menu, X, Calendar, Phone, Globe } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
@@ -90,7 +91,8 @@ export default function Navbar({ onOpenBooking }) {
   };
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+    <>
+      <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={`container ${styles.navbarContainer}`}>
         {/* Brand Logo matching the original banner badge */}
         <a
@@ -99,9 +101,14 @@ export default function Navbar({ onOpenBooking }) {
           className={styles.brand}
           id="navbar-logo-link"
         >
-          <img
+          <Image
             src="/images/logo.png"
             alt="Lake Crown Beira Logo"
+            width={56}
+            height={56}
+            preload
+            quality={85}
+            sizes="56px"
             className={styles.logoImg}
           />
           <div className={styles.brandTitleWrap}>
@@ -134,6 +141,24 @@ export default function Navbar({ onOpenBooking }) {
 
         {/* Action Button */}
         <div className={styles.navActions}>
+          {/* Always-visible compact Currency Switcher on Mobile & Tablet (TopBar is hidden <= 992px) */}
+          <div className={styles.headerCurrencyWrap}>
+            <Globe size={13} className={styles.headerCurrencyIcon} />
+            <select
+              value={currency}
+              onChange={(e) => changeCurrency(e.target.value)}
+              className={styles.headerCurrencySelect}
+              aria-label="Select currency"
+              id="mobile-header-currency-select"
+            >
+              {Object.keys(currencies).map((curr) => (
+                <option key={curr} value={curr}>
+                  {curr}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             onClick={onOpenBooking}
             className={`btn btn-primary ${styles.bookNowBtn}`}
@@ -155,8 +180,9 @@ export default function Navbar({ onOpenBooking }) {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Drawer Backdrop */}
+      {/* Mobile Drawer Backdrop (rendered outside header so backdrop-filter does not trap fixed positioning) */}
       {mobileMenuOpen && (
         <div
           className={styles.mobileBackdrop}
@@ -166,7 +192,11 @@ export default function Navbar({ onOpenBooking }) {
       )}
 
       {/* Mobile Menu Drawer */}
-      <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileOpen : ''}`}>
+      <div
+        className={`${styles.mobileDrawer} ${isScrolled ? styles.mobileDrawerScrolled : ''} ${
+          mobileMenuOpen ? styles.mobileOpen : ''
+        }`}
+      >
         {/* Mobile Currency Selector (TopBar is hidden on small screens) */}
         <div className={styles.mobileCurrencyWrap}>
           <div className={styles.mobileCurrencyHeader}>
@@ -259,6 +289,6 @@ export default function Navbar({ onOpenBooking }) {
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

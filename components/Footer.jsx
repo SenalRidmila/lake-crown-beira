@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Phone, Mail, MapPin, ShieldCheck, Heart, Cookie } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import styles from './Footer.module.css';
@@ -109,9 +110,13 @@ export default function Footer({ onOpenCookies }) {
           {/* Brand Col */}
           <div className={styles.brandCol}>
             <div className={styles.brandTitleWrap}>
-              <img
+              <Image
                 src="/images/logo.png"
                 alt="Lake Crown Beira Logo"
+                width={54}
+                height={54}
+                quality={80}
+                sizes="54px"
                 className={styles.footerLogo}
               />
               <h3 className={styles.brandName}>LAKE CROWN BEIRA</h3>
@@ -121,10 +126,7 @@ export default function Footer({ onOpenCookies }) {
               A serene 2-bedroom serviced accommodation on the shores of Beira Lake, Colombo 02.
               Immerse yourself in tranquil waterside living, private Lotus Tower views, and authentic Sri Lankan warmth.
             </p>
-            <div className={styles.secureTag}>
-              <ShieldCheck size={16} className={styles.shieldIcon} />
-              <span>Verified Superhost & Secure Reservations</span>
-            </div>
+
           </div>
 
           {/* Quick Nav Links */}
@@ -212,7 +214,7 @@ export default function Footer({ onOpenCookies }) {
         {/* Bottom Copyright */}
         <div className={styles.bottomBar}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} Lake Crown Beira. All rights reserved. Beira Lake Colombo, Sri Lanka.
+            © {new Date().getFullYear()} Lake Crown Beira. All rights reserved.
           </p>
           <div className={styles.bottomLinks}>
             <span>Security & Privacy Guaranteed</span>
