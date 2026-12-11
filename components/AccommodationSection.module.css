@@ -11,6 +11,10 @@
   gap: 28px;
 }
 
+.roomsGrid > * {
+  min-width: 0;
+}
+
 .roomCard {
   background: #ffffff;
   border-radius: var(--radius-md);
@@ -110,6 +114,14 @@
   color: var(--color-primary-dark);
   line-height: 1.3;
   margin-bottom: 10px;
+}
+
+.priceBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
 }
 
 .priceRow {

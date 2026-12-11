@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Calendar, Users, Home, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import { BLUR_DATA_URL } from './imageBlur';
+import InlineCurrencySwitcher from './InlineCurrencySwitcher';
 import styles from './Hero.module.css';
 
 export default function Hero({ onOpenBooking }) {
@@ -178,10 +179,15 @@ export default function Hero({ onOpenBooking }) {
             <div className={styles.stripDivider} />
 
             <div className={`${styles.stripField} ${styles.stripFieldFull}`}>
-              <label htmlFor="hero-suite" className={styles.stripLabel}>
-                <Home size={14} className={styles.fieldIcon} />
-                <span>ACCOMMODATION</span>
-              </label>
+              <div className={styles.stripLabelRow}>
+                <label htmlFor="hero-suite" className={styles.stripLabel}>
+                  <Home size={14} className={styles.fieldIcon} />
+                  <span>ACCOMMODATION</span>
+                </label>
+                <div className={styles.stripCurrencyWrap}>
+                  <InlineCurrencySwitcher variant="select" />
+                </div>
+              </div>
               <select
                 id="hero-suite"
                 value={suiteType}

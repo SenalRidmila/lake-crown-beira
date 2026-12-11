@@ -139,6 +139,14 @@
   gap: 10px;
 }
 
+.sectionLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .sectionLabel {
   font-size: 0.82rem;
   font-weight: 700;

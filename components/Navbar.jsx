@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Menu, X, Calendar, Phone, Globe } from 'lucide-react';
-import { useCurrency } from './CurrencyContext';
+import { Menu, X, Calendar, Phone } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import styles from './Navbar.module.css';
 
@@ -18,7 +17,6 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ onOpenBooking }) {
-  const { currency, changeCurrency, currencies } = useCurrency();
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -141,24 +139,6 @@ export default function Navbar({ onOpenBooking }) {
 
         {/* Action Button */}
         <div className={styles.navActions}>
-          {/* Always-visible compact Currency Switcher on Mobile & Tablet (TopBar is hidden <= 992px) */}
-          <div className={styles.headerCurrencyWrap}>
-            <Globe size={13} className={styles.headerCurrencyIcon} />
-            <select
-              value={currency}
-              onChange={(e) => changeCurrency(e.target.value)}
-              className={styles.headerCurrencySelect}
-              aria-label="Select currency"
-              id="mobile-header-currency-select"
-            >
-              {Object.keys(currencies).map((curr) => (
-                <option key={curr} value={curr}>
-                  {curr}
-                </option>
-              ))}
-            </select>
-          </div>
-
           <button
             onClick={onOpenBooking}
             className={`btn btn-primary ${styles.bookNowBtn}`}
@@ -197,27 +177,6 @@ export default function Navbar({ onOpenBooking }) {
           mobileMenuOpen ? styles.mobileOpen : ''
         }`}
       >
-        {/* Mobile Currency Selector (TopBar is hidden on small screens) */}
-        <div className={styles.mobileCurrencyWrap}>
-          <div className={styles.mobileCurrencyHeader}>
-            <Globe size={14} className={styles.mobileCurrencyIcon} />
-            <span>CURRENCY</span>
-          </div>
-          <div className={styles.mobileCurrencyPills} role="group" aria-label="Select currency">
-            {Object.keys(currencies).map((curr) => (
-              <button
-                key={curr}
-                type="button"
-                onClick={() => changeCurrency(curr)}
-                className={`${styles.mobileCurrencyPill} ${currency === curr ? styles.mobileCurrencyActive : ''
-                  }`}
-              >
-                {curr}
-              </button>
-            ))}
-          </div>
-        </div>
-
         <ul className={styles.mobileNavList}>
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;

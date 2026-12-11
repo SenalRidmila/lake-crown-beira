@@ -10,6 +10,10 @@
   align-items: center;
 }
 
+.aboutGrid > * {
+  min-width: 0;
+}
+
 /* Left Column */
 .textCol {
   display: flex;
@@ -228,15 +232,21 @@
     margin-bottom: 20px;
   }
   .photosCol {
-    margin: 0 -16px;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
   }
   .photosGrid {
+    position: relative;
     display: flex;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 9%;
     -webkit-overflow-scrolling: touch;
     gap: 14px;
-    padding: 4px 16px 8px;
+    padding: 6px 9% 12px;
     scrollbar-width: none;
   }
   .photosGrid::-webkit-scrollbar {

@@ -151,15 +151,21 @@
     padding: 56px 0;
   }
   .sliderOuter {
-    margin: 0 -16px;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
   }
   .grid {
+    position: relative;
     display: flex;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8%;
     -webkit-overflow-scrolling: touch;
     gap: 14px;
-    padding: 4px 16px 8px;
+    padding: 6px 8% 12px;
     scrollbar-width: none;
   }
   .grid::-webkit-scrollbar {

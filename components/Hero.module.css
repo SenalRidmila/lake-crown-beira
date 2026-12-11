@@ -302,6 +302,17 @@
   min-width: 140px;
 }
 
+.stripLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stripCurrencyWrap {
+  display: none;
+}
+
 .stripLabel {
   display: flex;
   align-items: center;
@@ -348,6 +359,9 @@
 }
 
 @media (max-width: 992px) {
+  .stripCurrencyWrap {
+    display: inline-flex;
+  }
   .heroSection {
     padding: 36px 0 60px;
   }

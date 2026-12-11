@@ -19,6 +19,7 @@ import BookingModal from '@/components/BookingModal';
 import RoomDetailModal from '@/components/RoomDetailModal';
 import CookieBanner from '@/components/CookieBanner';
 import CardScrollReveal from '@/components/CardScrollReveal';
+import LogoSplash from '@/components/LogoSplash';
 
 export default function Home() {
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -45,6 +46,7 @@ export default function Home() {
 
   return (
     <CurrencyProvider>
+      <LogoSplash />
       <div className="site-wrapper">
         {/* Top Header Bar from original banner design */}
         <TopBar />

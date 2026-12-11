@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { X, Bed, Users, CheckCircle, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import { BLUR_DATA_URL } from './imageBlur';
+import InlineCurrencySwitcher from './InlineCurrencySwitcher';
 import styles from './RoomDetailModal.module.css';
 
 export default function RoomDetailModal({ room, onClose, onBookRoom }) {
@@ -175,6 +176,9 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
             <div className={styles.priceAmount}>
               {formatPrice(room.basePriceUsd)}
               <small> / night</small>
+            </div>
+            <div className={styles.currencyRow}>
+              <InlineCurrencySwitcher compact />
             </div>
           </div>
 

@@ -236,6 +236,11 @@
 .priceCol {
   display: flex;
   flex-direction: column;
+  gap: 4px;
+}
+
+.currencyRow {
+  margin-top: 2px;
 }
 
 .priceLabel {

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import { ROOMS_DATA } from './AccommodationSection';
+import InlineCurrencySwitcher from './InlineCurrencySwitcher';
 import styles from './BookingModal.module.css';
 
 const AIRPORT_TRANSFER_OPTIONS = {
@@ -208,7 +209,10 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
         {step === 1 && (
           <form onSubmit={handleNextStep} className={styles.modalBody}>
             <div className={styles.formSection}>
-              <label className={styles.sectionLabel}>Select Accommodation</label>
+              <div className={styles.sectionLabelRow}>
+                <label className={styles.sectionLabel}>Select Accommodation</label>
+                <InlineCurrencySwitcher compact />
+              </div>
               <div className={styles.roomsList}>
                 {ROOMS_DATA.map((r) => (
                   <label

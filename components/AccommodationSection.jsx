@@ -6,6 +6,7 @@ import { Bed, Users, Check, ArrowRight, Eye } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import useMobileAutoSlider from './useMobileAutoSlider';
 import { BLUR_DATA_URL } from './imageBlur';
+import InlineCurrencySwitcher from './InlineCurrencySwitcher';
 import styles from './AccommodationSection.module.css';
 
 export const ROOMS_DATA = [
@@ -143,10 +144,13 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
               <div className={styles.roomBody}>
                 <div className={styles.headerInfo}>
                   <h3 className={styles.roomTitle}>{room.name}</h3>
-                  <div className={styles.priceRow}>
-                    <span className={styles.fromText}>From</span>
-                    <span className={styles.priceAmount}>{formatPrice(room.basePriceUsd)}</span>
-                    <span className={styles.perNight}>/ night</span>
+                  <div className={styles.priceBar}>
+                    <div className={styles.priceRow}>
+                      <span className={styles.fromText}>From</span>
+                      <span className={styles.priceAmount}>{formatPrice(room.basePriceUsd)}</span>
+                      <span className={styles.perNight}>/ night</span>
+                    </div>
+                    <InlineCurrencySwitcher compact />
                   </div>
                 </div>
 
