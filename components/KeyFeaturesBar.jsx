@@ -9,13 +9,13 @@ const FEATURES = [
     id: 'bedrooms',
     icon: Bed,
     title: '2 BEDROOMS',
-    detail: 'Master Suite with King Bed & Second Bedroom with Twin/Queen arrangement. Premium linens and blackout curtains for deep restful sleep.',
+    detail: 'Master Suite with Comfortable Bed & Second Bedroom with Second Bed Arrangement. Premium linens and blackout curtains for deep restful sleep.',
   },
   {
     id: 'living',
     icon: Sofa,
     title: '1 LIVING AREA',
-    detail: 'Spacious lounge with plush sofas, 50" 4K Smart TV, ambient lighting, and dedicated dining space for family meals.',
+    detail: 'Comfortable living area with plush sofas, Smart TV, ambient lighting, and dedicated dining space for family meals.',
   },
   {
     id: 'kitchen',

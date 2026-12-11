@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Phone, Mail, MapPin, Globe } from 'lucide-react';
-import { FacebookIcon, InstagramIcon } from './SocialIcons';
+import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import { useCurrency } from './CurrencyContext';
 import styles from './TopBar.module.css';
 
@@ -69,7 +69,7 @@ export default function TopBar() {
           <div className={styles.social}>
             <span className={styles.followText}>Follow us</span>
             <a
-              href="https://facebook.com"
+              href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}
@@ -80,7 +80,7 @@ export default function TopBar() {
               <FacebookIcon size={14} />
             </a>
             <a
-              href="https://instagram.com"
+              href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.socialLink}
@@ -89,6 +89,17 @@ export default function TopBar() {
               id="topbar-instagram"
             >
               <InstagramIcon size={14} />
+            </a>
+            <a
+              href={SOCIAL_LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              title="Follow Lake Crown Beira on TikTok"
+              aria-label="TikTok"
+              id="topbar-tiktok"
+            >
+              <TikTokIcon size={14} />
             </a>
             <span className={styles.brandName}>Lake Crown Beira</span>
           </div>

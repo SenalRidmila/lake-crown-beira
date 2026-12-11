@@ -22,7 +22,8 @@ const ATTRACTIONS = [
     distance: '1.2 km',
     travelTime: '5 min ride / Direct lake view',
     type: 'Landmark & Dining',
-    image: '/images/hero-beira-lake.jpg',
+    image: '/images/lotus tower.jpg',
+    imagePosition: 'center 22%',
     description:
       'South Asia’s tallest tower standing 350 meters tall. Enjoy 360° observation decks, revolving skyline dining, and vibrant nightly LED illumination.',
     mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Colombo+Lotus+Tower',
@@ -33,7 +34,7 @@ const ATTRACTIONS = [
     distance: '500 meters',
     travelTime: '6 min walk',
     type: 'Shopping & Dining',
-    image: '/images/living-area.jpg',
+    image: '/images/Colombo-City-Centre.jpg',
     description:
       'Premier upscale shopping center right by Beira Lake featuring Scope Cinemas, international retail brands, a gourmet food court, and Cargill’s supermarket.',
     mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Colombo+City+Centre',
@@ -44,7 +45,7 @@ const ATTRACTIONS = [
     distance: '1.5 km',
     travelTime: '6 min ride',
     type: 'Sunset & Beachfront',
-    image: '/images/bedroom1.jpg',
+    image: '/images/galle-face.webp',
     description:
       'Colombo’s iconic ocean promenade along the Indian Ocean. Perfect for sunset strolls, ocean air, flying kites, and tasting authentic street food.',
     mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Galle+Face+Green+Colombo',
@@ -70,7 +71,12 @@ export default function AttractionsSection() {
           {ATTRACTIONS.map((spot) => (
             <div key={spot.id} className={styles.attractionCard} id={`attraction-${spot.id}`}>
               <div className={styles.imageWrap}>
-                <img src={spot.image} alt={spot.title} className={styles.spotImage} />
+                <img
+                  src={spot.image}
+                  alt={spot.title}
+                  className={styles.spotImage}
+                  style={spot.imagePosition ? { objectPosition: spot.imagePosition } : undefined}
+                />
                 <span className={styles.spotType}>{spot.type}</span>
               </div>
 

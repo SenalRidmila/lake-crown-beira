@@ -17,8 +17,14 @@ import { useCurrency } from './CurrencyContext';
 import { ROOMS_DATA } from './AccommodationSection';
 import styles from './BookingModal.module.css';
 
+const AIRPORT_TRANSFER_OPTIONS = {
+  none: { label: 'None', priceLkr: 0 },
+  pickup: { label: 'Airport to Lake Crown Beira', priceLkr: 9000 },
+  'pickup-drop': { label: 'Airport Pickup & Drop', priceLkr: 14000 },
+};
+
 export default function BookingModal({ isOpen, onClose, initialData = {} }) {
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatPriceFromLkr, formatCombinedPrice, currency, isLiveRates } = useCurrency();
 
   const today = new Date().toISOString().split('T')[0];
   const defaultCheckout = new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
@@ -27,7 +33,7 @@ export default function BookingModal({ isOpen, onClose, initialData = {} }) {
   const [checkIn, setCheckIn] = useState(today);
   const [checkOut, setCheckOut] = useState(defaultCheckout);
   const [guests, setGuests] = useState(2);
-  const [airportPickup, setAirportPickup] = useState(false);
+  const [airportTransfer, setAirportTransfer] = useState('none');
   const [earlyCheckIn, setEarlyCheckIn] = useState(false);
 
   // Guest details
@@ -56,9 +62,9 @@ export default function BookingModal({ isOpen, onClose, initialData = {} }) {
   const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
 
   const selectedRoom = ROOMS_DATA.find((r) => r.id === suiteType) || ROOMS_DATA[0];
-  const roomTotalLkr = selectedRoom.basePriceLkr * nights;
-  const airportCostLkr = airportPickup ? 12000 : 0; // ~40 USD
-  const totalLkr = roomTotalLkr + airportCostLkr;
+  const roomTotalUsd = selectedRoom.basePriceUsd * nights;
+  const selectedTransfer = AIRPORT_TRANSFER_OPTIONS[airportTransfer] || AIRPORT_TRANSFER_OPTIONS.none;
+  const transferCostLkr = selectedTransfer.priceLkr;
 
   const handleNextStep = (e) => {
     e.preventDefault();
@@ -82,11 +88,12 @@ export default function BookingModal({ isOpen, onClose, initialData = {} }) {
         checkOut,
         nights,
         guests,
-        totalLkr,
+        roomTotalUsd,
+        transferCostLkr,
+        airportTransferLabel: selectedTransfer.label,
         fullName: fullName.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        airportPickup,
         earlyCheckIn,
         specialRequests: specialRequests.trim(),
       };
@@ -106,8 +113,13 @@ Suite: ${confirmedBooking.roomName}
 Check-In: ${confirmedBooking.checkIn}
 Check-Out: ${confirmedBooking.checkOut} (${confirmedBooking.nights} nights)
 Guests: ${confirmedBooking.guests}
-Airport Pickup: ${confirmedBooking.airportPickup ? 'Yes' : 'No'}
-Total Estimate: ${formatPrice(confirmedBooking.totalLkr)}
+Airport Transfer: ${confirmedBooking.airportTransferLabel}${
+  confirmedBooking.transferCostLkr > 0
+    ? ` (${formatPriceFromLkr(confirmedBooking.transferCostLkr)})`
+    : ''
+}
+Early Check-in / Late Check-out: ${confirmedBooking.earlyCheckIn ? 'Requested' : 'No'}
+Total Estimate: ${formatCombinedPrice(confirmedBooking.roomTotalUsd, confirmedBooking.transferCostLkr)}
 Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
 
     return `https://wa.me/94766418199?text=${encodeURIComponent(text)}`;
@@ -180,7 +192,7 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
                     <div className={styles.roomRadioContent}>
                       <span className={styles.roomRadioName}>{r.name}</span>
                       <span className={styles.roomRadioPrice}>
-                        {formatPrice(r.basePriceLkr)} / night
+                        {formatPrice(r.basePriceUsd)} / night
                       </span>
                     </div>
                   </label>
@@ -249,12 +261,24 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
               <label className={styles.addOnItem}>
                 <input
                   type="checkbox"
-                  checked={airportPickup}
-                  onChange={(e) => setAirportPickup(e.target.checked)}
+                  checked={airportTransfer === 'pickup'}
+                  onChange={(e) => setAirportTransfer(e.target.checked ? 'pickup' : 'none')}
                 />
                 <div className={styles.addOnText}>
-                  <span>Airport Transfer (CMB to Lake Crown Beira)</span>
-                  <small>+ {formatPrice(12000)} flat rate in private A/C car</small>
+                  <span>Airport to Lake Crown Beira</span>
+                  <small>+ {formatPriceFromLkr(9000)} in private A/C car</small>
+                </div>
+              </label>
+
+              <label className={styles.addOnItem}>
+                <input
+                  type="checkbox"
+                  checked={airportTransfer === 'pickup-drop'}
+                  onChange={(e) => setAirportTransfer(e.target.checked ? 'pickup-drop' : 'none')}
+                />
+                <div className={styles.addOnText}>
+                  <span>Airport Pickup &amp; Drop</span>
+                  <small>+ {formatPriceFromLkr(14000)} in private A/C car</small>
                 </div>
               </label>
 
@@ -275,8 +299,13 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
             <div className={styles.summaryBar}>
               <div>
                 <span className={styles.summaryTotalLabel}>Estimated Total:</span>
-                <span className={styles.summaryTotalPrice}>{formatPrice(totalLkr)}</span>
-                <small className={styles.currencyNote}> (Currency: {currency})</small>
+                <span className={styles.summaryTotalPrice}>
+                  {formatCombinedPrice(roomTotalUsd, transferCostLkr)}
+                </span>
+                <small className={styles.currencyNote}>
+                  {' '}
+                  ({isLiveRates ? `Live rate • ${currency}` : `Currency: ${currency}`})
+                </small>
               </div>
               <button type="submit" className="btn btn-primary" id="booking-next-btn">
                 <span>CONTINUE</span>
@@ -395,10 +424,24 @@ Special Requests: ${confirmedBooking.specialRequests || 'None'}`;
                   <span>Guest Name:</span>
                   <strong>{confirmedBooking.fullName}</strong>
                 </div>
+                {confirmedBooking.transferCostLkr > 0 && (
+                  <div className={styles.receiptRow}>
+                    <span>Airport Transfer:</span>
+                    <strong>
+                      {confirmedBooking.airportTransferLabel} ({formatPriceFromLkr(confirmedBooking.transferCostLkr)})
+                    </strong>
+                  </div>
+                )}
+                {confirmedBooking.earlyCheckIn && (
+                  <div className={styles.receiptRow}>
+                    <span>Check-in / Check-out:</span>
+                    <strong>Early / Late Request (Complimentary)</strong>
+                  </div>
+                )}
                 <div className={styles.receiptRow}>
                   <span>Total Estimated:</span>
                   <strong className={styles.receiptTotal}>
-                    {formatPrice(confirmedBooking.totalLkr)}
+                    {formatCombinedPrice(confirmedBooking.roomTotalUsd, confirmedBooking.transferCostLkr)}
                   </strong>
                 </div>
               </div>

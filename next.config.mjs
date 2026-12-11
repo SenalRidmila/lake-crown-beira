@@ -17,6 +17,9 @@ const cspHeader = `
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // Security: Remove X-Powered-By
+  experimental: {
+    agentUpgrade: 'security',
+  },
   async headers() {
     return [
       {

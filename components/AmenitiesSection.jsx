@@ -6,12 +6,8 @@ import {
   Wind,
   Droplets,
   Wifi,
-  Tv,
   Shirt,
   ShieldCheck,
-  Car,
-  Compass,
-  Coffee,
   CheckCircle,
 } from 'lucide-react';
 import styles from './AmenitiesSection.module.css';
@@ -25,7 +21,7 @@ const AMENITY_CATEGORIES = [
       'Gas cooking stovetop & range hood',
       'Microwave oven for quick warming',
       'Double-door refrigerator & freezer',
-      'Electric water kettle & tea/coffee station',
+      'Electric water kettle',
       'Cookware: frying pans, saucepans & knives',
       'Fine dinner plates, bowls, cups & cutlery',
       'Spacious 4-seat wooden dining table',
@@ -43,7 +39,7 @@ const AMENITY_CATEGORIES = [
       'Blackout window curtains for restful sleep',
       'Premium orthopaedic spring & foam mattresses',
       'Hypoallergenic pillows & crisp hotel cotton linens',
-      'Private balcony with Beira Lake & Lotus Tower view',
+      'Scenic Beira Lake & Lotus Tower view',
       'Soundproofed glass sliding windows',
     ],
   },
@@ -53,7 +49,7 @@ const AMENITY_CATEGORIES = [
     icon: Droplets,
     items: [
       '24/7 high-pressure hot and cold water system',
-      'Glass-enclosed luxury walk-in rain shower',
+      'Glass-enclosed walk-in rain shower',
       'Large illuminated vanity mirror',
       'Fluffy bath towels, hand towels & floor mats',
       'Organic shampoo, body wash & hand soaps',
@@ -67,7 +63,7 @@ const AMENITY_CATEGORIES = [
     icon: Wifi,
     items: [
       'Ultra high-speed optical fiber WiFi (unlimited)',
-      '50" 4K Smart TV with Netflix, YouTube & Cable',
+      'Smart TV with Netflix, YouTube & Cable',
       'Universal power outlets & USB bedside charging',
       'Dedicated ergonomic work desk & chair',
       'Intercom phone for front desk / host communication',
@@ -80,7 +76,7 @@ const AMENITY_CATEGORIES = [
     items: [
       'Fully automatic washing machine on premises',
       'Steam iron and foldable ironing board',
-      'Balcony clothes drying rack & pegs',
+      'Clothes drying rack & pegs',
       'Complimentary laundry detergent pods provided',
       'Extra pillows and linen changes upon request',
     ],
@@ -91,8 +87,6 @@ const AMENITY_CATEGORIES = [
     icon: ShieldCheck,
     items: [
       '24/7 CCTV surveillance in building entryways',
-      'Keyless digital smart lock / secure passcode access',
-      'Gated compound with security personnel on duty',
       'First aid emergency kit inside the apartment',
       'Fire extinguisher & safety emergency contacts',
     ],

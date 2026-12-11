@@ -10,7 +10,7 @@ const ROOM_PREVIEWS = [
     name: 'LIVING AREA',
     image: '/images/living-area.jpg',
     tag: 'Comfort & Elegance',
-    caption: 'Airy lounge with smart TV, dining space and lake breeze',
+    caption: 'Airy living area with Smart TV, dining space and lake breeze',
   },
   {
     id: 'kitchen',
@@ -23,15 +23,15 @@ const ROOM_PREVIEWS = [
     id: 'bedroom1',
     name: 'BEDROOM 1',
     image: '/images/bedroom1.jpg',
-    tag: 'Master King Suite',
-    caption: 'Solid teak king bed, AC, and Beira Lake balcony access',
+    tag: 'Master Suite',
+    caption: 'Comfortable bed, AC, and peaceful Beira Lake views',
   },
   {
     id: 'bedroom2',
     name: 'BEDROOM 2',
     image: '/images/bedroom2.jpg',
-    tag: 'Deluxe Twin Suite',
-    caption: 'Two cozy beds, AC, bright windows & generous wardrobe',
+    tag: 'Second Bedroom Suite',
+    caption: 'Second bed arrangement, AC, bright windows & generous wardrobe',
   },
 ];
 
@@ -64,10 +64,6 @@ export default function AboutSection({ onSelectImage }) {
               <div className={styles.highlightItem}>
                 <CheckCircle2 size={18} className={styles.highlightIcon} />
                 <span>Walking distance to Gangaramaya Temple & Colombo City Centre (CCC)</span>
-              </div>
-              <div className={styles.highlightItem}>
-                <CheckCircle2 size={18} className={styles.highlightIcon} />
-                <span>Peaceful residential sanctuary with 24/7 security and digital locks</span>
               </div>
             </div>
 

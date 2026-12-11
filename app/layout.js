@@ -53,7 +53,7 @@ export const metadata = {
     siteName: 'Lake Crown Beira',
     images: [
       {
-        url: '/images/hero-beira-lake.jpg',
+        url: '/images/hero-beira-lake.jpeg',
         width: 1200,
         height: 675,
         alt: 'Lake Crown Beira - Lakeside Apartment overlooking Colombo Lotus Tower',
@@ -67,7 +67,7 @@ export const metadata = {
     title: 'Lake Crown Beira | Luxury Stay in Colombo, Sri Lanka',
     description:
       'Where comfort meets elegance. Serene 2-bedroom serviced apartment overlooking Beira Lake and Lotus Tower.',
-    images: ['/images/hero-beira-lake.jpg'],
+    images: ['/images/hero-beira-lake.jpeg'],
   },
   robots: {
     index: true,
@@ -92,7 +92,7 @@ export default function RootLayout({ children }) {
     '@type': 'LodgingBusiness',
     name: 'Lake Crown Beira',
     image: [
-      'https://lakecrownbeira.com/images/hero-beira-lake.jpg',
+      'https://lakecrownbeira.com/images/hero-beira-lake.jpeg',
       'https://lakecrownbeira.com/images/living-area.jpg',
       'https://lakecrownbeira.com/images/kitchen.jpg',
       'https://lakecrownbeira.com/images/bedroom1.jpg',
@@ -125,7 +125,6 @@ export default function RootLayout({ children }) {
       { '@type': 'LocationFeatureSpecification', name: 'Free High-Speed WiFi', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Fully Equipped Kitchen', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Hot and Cold Water Shower', value: true },
-      { '@type': 'LocationFeatureSpecification', name: 'Lake View Balcony', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Lotus Tower View', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Smart Flat Screen TV', value: true },
     ],

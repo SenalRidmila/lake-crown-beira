@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Bed, Users, Maximize2, CheckCircle, ArrowRight, Star } from 'lucide-react';
+import { X, Bed, Users, CheckCircle, ArrowRight, Star } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import styles from './RoomDetailModal.module.css';
 
@@ -64,10 +64,6 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
               <span>{room.beds}</span>
             </div>
             <div className={styles.specBox}>
-              <Maximize2 size={16} className={styles.specIcon} />
-              <span>{room.size}</span>
-            </div>
-            <div className={styles.specBox}>
               <Star size={16} fill="#f59e0b" color="#f59e0b" />
               <span>{room.rating} Rating</span>
             </div>
@@ -94,7 +90,7 @@ export default function RoomDetailModal({ room, onClose, onBookRoom }) {
           <div className={styles.priceCol}>
             <span className={styles.priceLabel}>Price per night:</span>
             <div className={styles.priceAmount}>
-              {formatPrice(room.basePriceLkr)}
+              {formatPrice(room.basePriceUsd)}
               <small> / night</small>
             </div>
           </div>

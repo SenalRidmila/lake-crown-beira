@@ -37,3 +37,27 @@ export function InstagramIcon({ size = 16, className = '' }) {
     </svg>
   );
 }
+
+export function TikTokIcon({ size = 16, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+export const SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/share/18yHNTVT84/?mibextid=wwXIfr',
+  instagram: 'https://www.instagram.com/lakecrownbeira?cnvx=MWt6bG5tNDVocDJydg==',
+  tiktok: 'https://www.tiktok.com/@lakecrownbeira?_r=1&_t=ZS-9C8hpsf1WMh',
+};

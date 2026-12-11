@@ -12,7 +12,6 @@ import AmenitiesSection from '@/components/AmenitiesSection';
 import GallerySection from '@/components/GallerySection';
 import AttractionsSection from '@/components/AttractionsSection';
 import GoogleMapSection from '@/components/GoogleMapSection';
-import ReviewsSection from '@/components/ReviewsSection';
 import FaqSection from '@/components/FaqSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -65,7 +64,6 @@ export default function Home() {
           <GallerySection />
           <AttractionsSection />
           <GoogleMapSection />
-          <ReviewsSection />
           <FaqSection />
           <ContactSection />
         </main>

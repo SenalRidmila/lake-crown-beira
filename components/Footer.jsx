@@ -1,7 +1,7 @@
 'use client';
 
 import { Phone, Mail, MapPin, ShieldCheck, Heart, Cookie } from 'lucide-react';
-import { FacebookIcon, InstagramIcon } from './SocialIcons';
+import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import styles from './Footer.module.css';
 
 export default function Footer({ onOpenCookies }) {
@@ -67,22 +67,34 @@ export default function Footer({ onOpenCookies }) {
               <span className={styles.followLabel}>FOLLOW US</span>
               <div className={styles.socialButtons}>
                 <a
-                  href="https://facebook.com"
+                  href={SOCIAL_LINKS.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialBtn}
+                  title="Follow Lake Crown Beira on Facebook"
                   aria-label="Facebook"
                 >
                   <FacebookIcon size={16} />
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialBtn}
+                  title="Follow Lake Crown Beira on Instagram"
                   aria-label="Instagram"
                 >
                   <InstagramIcon size={16} />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialBtn}
+                  title="Follow Lake Crown Beira on TikTok"
+                  aria-label="TikTok"
+                >
+                  <TikTokIcon size={16} />
                 </a>
                 <span className={styles.followBrand}>Lake Crown Beira</span>
               </div>
@@ -97,7 +109,6 @@ export default function Footer({ onOpenCookies }) {
           {/* Brand Col */}
           <div className={styles.brandCol}>
             <div className={styles.brandTitleWrap}>
-              <span className={styles.brandCrown}>👑</span>
               <h3 className={styles.brandName}>LAKE CROWN BEIRA</h3>
             </div>
             <p className={styles.brandTagline}>Where comfort meets elegance.</p>
@@ -157,6 +168,8 @@ export default function Footer({ onOpenCookies }) {
           <div className={styles.linksCol}>
             <h4 className={styles.colTitle}>Nearby Highlights</h4>
             <ul className={styles.linksList}>
+
+              <li>Nawaloka Hospital (1KM)</li>
               <li>Seema Malakaya Temple (350m)</li>
               <li>Gangaramaya Temple (400m)</li>
               <li>Colombo Lotus Tower (1.2 km)</li>
@@ -173,8 +186,10 @@ export default function Footer({ onOpenCookies }) {
               <li>Check-in: 2:00 PM</li>
               <li>Check-out: 11:00 AM</li>
               <li>Free WiFi included</li>
-              <li>Free Gated Parking</li>
+              <li>Free On-Site Parking</li>
               <li>Strict No Smoking Indoors</li>
+              <li>No Pets Allowed</li>
+              <li>Damage Property will be charged</li>
               <li>
                 <button
                   onClick={onOpenCookies}

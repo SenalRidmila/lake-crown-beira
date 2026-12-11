@@ -48,7 +48,6 @@ export default function Hero({ onOpenBooking }) {
           <div className={styles.heroContent}>
             {/* Crown Emblem from Original Design */}
             <div className={styles.crownWrapper}>
-              <span className={styles.crownIcon}>👑</span>
               <span className={styles.crownDivider} />
             </div>
 
@@ -61,7 +60,7 @@ export default function Hero({ onOpenBooking }) {
 
             <p className={styles.description}>
               Experience peaceful stays by the scenic Beira Lake, Colombo, Sri Lanka.
-              Enjoy prime lakeside living with private balconies, Lotus Tower skyline views,
+              Enjoy prime lakeside living with Lotus Tower skyline views,
               and boutique hospitality in the heart of the capital.
             </p>
 
@@ -102,7 +101,7 @@ export default function Hero({ onOpenBooking }) {
             <div className={styles.heroImageFrame}>
               <div className={styles.imageOverlayGradient} />
               <img
-                src="/images/hero-beira-lake.jpg"
+                src="/images/hero-beira-lake.jpeg"
                 alt="Lake Crown Beira - Luxury lakeside stay in Colombo overlooking Lotus Tower"
                 className={styles.heroImage}
               />
@@ -185,9 +184,7 @@ export default function Hero({ onOpenBooking }) {
                 onChange={(e) => setSuiteType(e.target.value)}
                 className={styles.stripSelect}
               >
-                <option value="full-apartment">Full 2-Bedroom Apartment (From {formatPrice(28000)}/night)</option>
-                <option value="bedroom1">Master Lake View Suite (From {formatPrice(16500)}/night)</option>
-                <option value="bedroom2">Deluxe Family Twin Suite (From {formatPrice(14000)}/night)</option>
+                <option value="full-apartment">Full 2-Bedroom Apartment (From {formatPrice(68)}/night)</option>
               </select>
             </div>
 
