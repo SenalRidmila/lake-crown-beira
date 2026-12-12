@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Phone, Mail, MapPin, ShieldCheck, Heart, Cookie } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Cookie } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, TikTokIcon, SOCIAL_LINKS } from './SocialIcons';
 import styles from './Footer.module.css';
 

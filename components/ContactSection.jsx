@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2, ShieldCheck, MessageCircle, AlertCircle } from 'lucide-react';
+import { Phone, Mail, Send, CheckCircle2, ShieldCheck, MessageCircle, AlertCircle } from 'lucide-react';
 import styles from './ContactSection.module.css';
 
 export default function ContactSection() {

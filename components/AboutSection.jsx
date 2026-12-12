@@ -137,7 +137,8 @@ export default function AboutSection({ onSelectImage }) {
                       src={item.image}
                       alt={`Lake Crown Beira Colombo — ${item.name} (${item.tag})`}
                       fill
-                      quality={80}
+                      quality={85}
+                      decoding="async"
                       sizes="(max-width: 768px) 82vw, (max-width: 992px) 48vw, 26vw"
                       placeholder="blur"
                       blurDataURL={BLUR_DATA_URL}

@@ -39,7 +39,7 @@ export default function GoogleMapSection() {
               <div className={styles.routeItem}>
                 <Plane size={18} className={styles.routeIcon} />
                 <div className={styles.routeDetails}>
-                  <span className={styles.routeName}>Bandaranaike Int'l Airport (CMB)</span>
+                  <span className={styles.routeName}>Bandaranaike Int&apos;l Airport (CMB)</span>
                   <span className={styles.routeMeta}>32 km • 35-40 mins via Katunayake Expressway</span>
                 </div>
               </div>

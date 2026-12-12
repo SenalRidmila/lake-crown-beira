@@ -203,7 +203,8 @@ export default function GallerySection() {
                   src={item.src}
                   alt={`Lake Crown Beira Colombo — ${item.title}`}
                   fill
-                  quality={80}
+                  quality={85}
+                  decoding="async"
                   sizes={
                     idx === 0
                       ? '(max-width: 768px) 86vw, (max-width: 900px) 96vw, 66vw'

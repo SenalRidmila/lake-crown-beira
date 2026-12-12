@@ -42,36 +42,54 @@ export default function useMobileAutoSlider({
     [itemCount, fullWidth]
   );
 
+  const scrollRafRef = useRef(null);
+
   const handleScroll = useCallback(() => {
-    const el = sliderRef.current;
-    if (!el || itemCount <= 0) return;
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = sliderRef.current;
+      if (!el || itemCount <= 0) return;
 
-    if (fullWidth) {
-      if (!el.clientWidth) return;
-      const idx = Math.round(el.scrollLeft / el.clientWidth);
-      const clamped = Math.min(itemCount - 1, Math.max(0, idx));
-      activeRef.current = clamped;
-      setActiveSlide(clamped);
-      return;
-    }
-
-    const viewportCenter = el.scrollLeft + el.clientWidth / 2;
-    let closestIdx = 0;
-    let minDist = Infinity;
-
-    for (let i = 0; i < Math.min(itemCount, el.children.length); i++) {
-      const child = el.children[i];
-      const childCenter = child.offsetLeft + child.offsetWidth / 2;
-      const dist = Math.abs(viewportCenter - childCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closestIdx = i;
+      if (fullWidth) {
+        if (!el.clientWidth) return;
+        const idx = Math.round(el.scrollLeft / el.clientWidth);
+        const clamped = Math.min(itemCount - 1, Math.max(0, idx));
+        if (clamped !== activeRef.current) {
+          activeRef.current = clamped;
+          setActiveSlide(clamped);
+        }
+        return;
       }
-    }
 
-    activeRef.current = closestIdx;
-    setActiveSlide(closestIdx);
+      const viewportCenter = el.scrollLeft + el.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      for (let i = 0; i < Math.min(itemCount, el.children.length); i++) {
+        const child = el.children[i];
+        const childCenter = child.offsetLeft + child.offsetWidth / 2;
+        const dist = Math.abs(viewportCenter - childCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      }
+
+      if (closestIdx !== activeRef.current) {
+        activeRef.current = closestIdx;
+        setActiveSlide(closestIdx);
+      }
+    });
   }, [itemCount, fullWidth]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, []);
 
   const pauseInteraction = useCallback((ms = 5000) => {
     userPausedUntilRef.current = Date.now() + ms;

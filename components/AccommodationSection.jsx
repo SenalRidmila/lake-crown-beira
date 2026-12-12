@@ -109,7 +109,8 @@ export default function AccommodationSection({ onOpenBooking, onSelectRoomDetail
                         src={photoSrc}
                         alt={`${room.name} — Photo ${idx + 1}`}
                         fill
-                        quality={80}
+                        quality={85}
+                        decoding="async"
                         sizes="(max-width: 768px) 94vw, 1px"
                         placeholder="blur"
                         blurDataURL={BLUR_DATA_URL}

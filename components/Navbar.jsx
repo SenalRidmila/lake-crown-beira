@@ -31,32 +31,34 @@ export default function Navbar({ onOpenBooking }) {
     };
   }, [mobileMenuOpen]);
 
-  // Scroll detection for sticky header styling & active section highlight
+  // rAF-throttled scroll detection for sticky header styling & active section highlight (zero layout thrashing)
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    let rafId = null;
 
-      // Determine active section based on scroll position
+    const updateOnScroll = () => {
+      rafId = null;
+      const scrolledNow = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === scrolledNow ? prev : scrolledNow));
+
       const scrollPos = window.scrollY + 140;
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const item = NAV_ITEMS[i];
         const section = document.getElementById(item.id);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPos >= top) {
-            setActiveSection(item.id);
-            break;
-          }
+        if (section && scrollPos >= section.offsetTop) {
+          setActiveSection((prev) => (prev === item.id ? prev : item.id));
+          break;
         }
       }
     };
 
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    updateOnScroll();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -66,6 +68,7 @@ export default function Navbar({ onOpenBooking }) {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleKeyDown);
     };

@@ -99,7 +99,8 @@ export default function AttractionsSection() {
                     src={spot.image}
                     alt={`${spot.title} — near Lake Crown Beira Colombo`}
                     fill
-                    quality={80}
+                    quality={85}
+                    decoding="async"
                     sizes="(max-width: 768px) 84vw, (max-width: 1200px) 48vw, 24vw"
                     placeholder="blur"
                     blurDataURL={BLUR_DATA_URL}

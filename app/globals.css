@@ -71,6 +71,15 @@ body {
   flex-direction: column;
 }
 
+/* Defer layout & paint of below-the-fold sections for faster initial render */
+#amenities,
+#attractions,
+#faqs,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;

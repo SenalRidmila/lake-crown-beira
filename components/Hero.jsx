@@ -8,13 +8,20 @@ import { BLUR_DATA_URL } from './imageBlur';
 import InlineCurrencySwitcher from './InlineCurrencySwitcher';
 import styles from './Hero.module.css';
 
+function getDefaultDates() {
+  const now = new Date();
+  const inTwoDays = new Date(now.getTime() + 86400000 * 2);
+  return {
+    today: now.toISOString().split('T')[0],
+    nextDate: inTwoDays.toISOString().split('T')[0],
+  };
+}
+
 export default function Hero({ onOpenBooking }) {
   const { formatPrice } = useCurrency();
 
-  // Availability form state
-  const today = new Date().toISOString().split('T')[0];
-  const nextDate = new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
-
+  // Availability form state (initialized lazily so render stays pure)
+  const [{ today, nextDate }] = useState(getDefaultDates);
   const [checkIn, setCheckIn] = useState(today);
   const [checkOut, setCheckOut] = useState(nextDate);
   const [guests, setGuests] = useState('2');

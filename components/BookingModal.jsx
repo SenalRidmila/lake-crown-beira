@@ -6,13 +6,9 @@ import {
   X,
   Calendar,
   Users,
-  Home,
   CheckCircle2,
-  Phone,
   MessageCircle,
   ShieldCheck,
-  Plane,
-  Sparkles,
 } from 'lucide-react';
 import { useCurrency } from './CurrencyContext';
 import { ROOMS_DATA } from './AccommodationSection';
@@ -25,16 +21,24 @@ const AIRPORT_TRANSFER_OPTIONS = {
   'pickup-drop': { label: 'Airport Pickup & Drop', priceLkr: 14000 },
 };
 
+function getDefaultBookingDates() {
+  const now = new Date();
+  const twoDaysLater = new Date(now.getTime() + 86400000 * 2);
+  return {
+    today: now.toISOString().split('T')[0],
+    defaultCheckout: twoDaysLater.toISOString().split('T')[0],
+  };
+}
+
 export default function BookingModal({ isOpen, onClose, initialData = {} }) {
   const { formatPrice, formatPriceFromLkr, formatCombinedPrice, currency, isLiveRates } = useCurrency();
 
-  const today = new Date().toISOString().split('T')[0];
-  const defaultCheckout = new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
+  const [{ today, defaultCheckout }] = useState(getDefaultBookingDates);
 
-  const [suiteType, setSuiteType] = useState('full-apartment');
-  const [checkIn, setCheckIn] = useState(today);
-  const [checkOut, setCheckOut] = useState(defaultCheckout);
-  const [guests, setGuests] = useState(2);
+  const [suiteType, setSuiteType] = useState(initialData.suiteType || 'full-apartment');
+  const [checkIn, setCheckIn] = useState(initialData.checkIn || today);
+  const [checkOut, setCheckOut] = useState(initialData.checkOut || defaultCheckout);
+  const [guests, setGuests] = useState(initialData.guests || 2);
   const [airportTransfer, setAirportTransfer] = useState('none');
   const [earlyCheckIn, setEarlyCheckIn] = useState(false);
 
@@ -47,13 +51,6 @@ export default function BookingModal({ isOpen, onClose, initialData = {} }) {
   const [step, setStep] = useState(1); // 1: Dates & Room, 2: Guest Info, 3: Confirmation
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const [validationError, setValidationError] = useState('');
-
-  useEffect(() => {
-    if (initialData.suiteType) setSuiteType(initialData.suiteType);
-    if (initialData.checkIn) setCheckIn(initialData.checkIn);
-    if (initialData.checkOut) setCheckOut(initialData.checkOut);
-    if (initialData.guests) setGuests(initialData.guests);
-  }, [initialData]);
 
   const handleClose = () => {
     setStep(1);

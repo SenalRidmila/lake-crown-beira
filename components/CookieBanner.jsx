@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Cookie, Shield, Check, X, Settings2 } from 'lucide-react';
+import { Cookie, Shield, X, Settings2 } from 'lucide-react';
 import styles from './CookieBanner.module.css';
 
 export default function CookieBanner({ forceOpen, onCloseForce }) {
@@ -22,11 +22,7 @@ export default function CookieBanner({ forceOpen, onCloseForce }) {
     }
   }, []);
 
-  useEffect(() => {
-    if (forceOpen) {
-      setShowPreferences(true);
-    }
-  }, [forceOpen]);
+  const isPreferencesOpen = showPreferences || Boolean(forceOpen);
 
   const handleAcceptAll = () => {
     const choice = { necessary: true, analytics: true, marketing: true };
@@ -51,12 +47,12 @@ export default function CookieBanner({ forceOpen, onCloseForce }) {
     if (onCloseForce) onCloseForce();
   };
 
-  if (!showBanner && !showPreferences) return null;
+  if (!showBanner && !isPreferencesOpen) return null;
 
   return (
     <>
       {/* Floating Banner */}
-      {showBanner && !showPreferences && (
+      {showBanner && !isPreferencesOpen && (
         <div className={styles.cookieBar} role="region" aria-label="Cookie consent">
           <div className={styles.cookieContent}>
             <div className={styles.iconWrap}>
@@ -99,7 +95,7 @@ export default function CookieBanner({ forceOpen, onCloseForce }) {
       )}
 
       {/* Preferences Modal */}
-      {showPreferences && (
+      {isPreferencesOpen && (
         <div
           className="modal-overlay"
           onClick={() => {

@@ -19,11 +19,11 @@ export default function LogoSplash() {
 
     const exitTimer = window.setTimeout(() => {
       setPhase('exiting');
-    }, 1400);
+    }, 950);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
-    }, 1980);
+    }, 1450);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -34,7 +34,7 @@ export default function LogoSplash() {
   const handleSkip = () => {
     if (phase === 'visible') {
       setPhase('exiting');
-      window.setTimeout(() => setPhase('done'), 550);
+      window.setTimeout(() => setPhase('done'), 460);
     }
   };
 
