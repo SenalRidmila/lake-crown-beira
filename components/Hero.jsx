@@ -100,7 +100,7 @@ export default function Hero({ onOpenBooking }) {
               <div className={styles.imageOverlayGradient} />
               <Image
                 src="/images/hero-beira-lake.jpeg"
-                alt="Lake Crown Beira — 2-bedroom lakeside serviced apartment in Colombo 02 overlooking Beira Lake and Lotus Tower"
+                alt="Lake Crown Beira — Lakeside serviced residence in Colombo 02 overlooking Beira Lake and Lotus Tower"
                 fill
                 preload
                 fetchPriority="high"

@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: 'Lake Crown Beira — Lakeside Serviced Apartment Colombo',
+    name: 'Lake Crown Beira',
     short_name: 'Lake Crown Beira',
     description:
-      'Peaceful 2-bedroom serviced apartment overlooking Beira Lake and Colombo Lotus Tower in Colombo 02, Sri Lanka.',
+      'Peaceful lakeside serviced residence overlooking Beira Lake and Colombo Lotus Tower in Colombo 02, Sri Lanka.',
     start_url: '/',
     display: 'standalone',
     background_color: '#faf8f5',

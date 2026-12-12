@@ -25,28 +25,28 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Lake Crown Beira | 2-Bedroom Serviced Apartment by Beira Lake, Colombo 02',
-    template: '%s | Lake Crown Beira Colombo',
+    default: 'Lake Crown Beira',
+    template: '%s | Lake Crown Beira',
   },
   description:
-    'Book Lake Crown Beira — a peaceful 2-bedroom serviced apartment overlooking Beira Lake & Colombo Lotus Tower in Colombo 02, Sri Lanka. From $68/night with AC, full kitchen, free WiFi, on-site parking & airport transfers.',
+    'Book Lake Crown Beira — a serene lakeside serviced residence overlooking Beira Lake & Colombo Lotus Tower in Colombo 02, Sri Lanka. From $68/night with AC, full kitchen, free WiFi, on-site parking & airport transfers.',
   applicationName: 'Lake Crown Beira',
   category: 'travel',
   keywords: [
     'Lake Crown Beira',
     'Lake Crown Beira Colombo',
     'Colombo 02 serviced apartment',
-    '2 bedroom apartment Colombo',
+    'Colombo serviced residence',
     'Beira Lake accommodation Colombo',
     'Lotus Tower view apartment Colombo',
     'holiday rental Colombo Sri Lanka',
-    'family apartment near Gangaramaya Temple',
-    'short stay apartment Colombo 02',
+    'family stay near Gangaramaya Temple',
+    'short stay Colombo 02',
     'Colombo City Centre nearby stay',
-    'serviced apartment Sri Lanka',
+    'serviced residence Sri Lanka',
     'Seema Malakaya nearby accommodation',
     'Colombo lakeside stay',
-    'budget luxury apartment Colombo',
+    'boutique stay Colombo Sri Lanka',
   ],
   authors: [{ name: 'Lake Crown Beira', url: SITE_URL }],
   creator: 'Lake Crown Beira',
@@ -62,9 +62,9 @@ export const metadata = {
     apple: '/images/logo.png',
   },
   openGraph: {
-    title: 'Lake Crown Beira | 2-Bedroom Lakeside Serviced Apartment in Colombo 02',
+    title: 'Lake Crown Beira — Lakeside Serviced Residence in Colombo 02',
     description:
-      'Where comfort meets elegance. Peaceful 2-bedroom serviced residence overlooking Beira Lake & Colombo Lotus Tower. Steps from Gangaramaya Temple, Seema Malakaya & CCC Mall. From $68 USD/night.',
+      'Where comfort meets elegance. Peaceful lakeside serviced residence overlooking Beira Lake & Colombo Lotus Tower. Steps from Gangaramaya Temple, Seema Malakaya & CCC Mall. From $68 USD/night.',
     url: SITE_URL,
     siteName: 'Lake Crown Beira',
     images: [
@@ -72,7 +72,7 @@ export const metadata = {
         url: '/images/hero-beira-lake.jpeg',
         width: 1200,
         height: 675,
-        alt: 'Lake Crown Beira — 2-Bedroom Serviced Apartment overlooking Beira Lake and Colombo Lotus Tower',
+        alt: 'Lake Crown Beira — Lakeside Serviced Residence overlooking Beira Lake and Colombo Lotus Tower',
       },
       {
         url: '/images/living-area.jpg',
@@ -86,9 +86,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lake Crown Beira | 2-Bedroom Lakeside Stay in Colombo, Sri Lanka',
+    title: 'Lake Crown Beira — Lakeside Stay in Colombo, Sri Lanka',
     description:
-      'Peaceful 2-bedroom serviced apartment overlooking Beira Lake & Colombo Lotus Tower. AC, full kitchen, free WiFi & parking from $68 USD/night.',
+      'Peaceful lakeside serviced residence overlooking Beira Lake & Colombo Lotus Tower. AC, full kitchen, free WiFi & parking from $68 USD/night.',
     images: ['/images/hero-beira-lake.jpeg'],
   },
   robots: {
@@ -139,7 +139,7 @@ export default function RootLayout({ children }) {
           `${SITE_URL}/images/bathroom.jpg`,
         ],
         description:
-          'Serene and elegant 2-bedroom serviced apartment overlooking scenic Beira Lake and the Colombo Lotus Tower in Colombo 02, Sri Lanka. Ideal for families, couples, and business travelers.',
+          'Serene and elegant lakeside serviced residence overlooking scenic Beira Lake and the Colombo Lotus Tower in Colombo 02, Sri Lanka. Ideal for families, couples, and business travelers.',
         telephone: '+94766418199',
         email: 'lakecrownbeira@gmail.com',
         priceRange: '$68 USD / night',
@@ -148,7 +148,6 @@ export default function RootLayout({ children }) {
         checkoutTime: '11:00',
         petsAllowed: false,
         smokingAllowed: false,
-        numberOfRooms: 2,
         hasMap: 'https://maps.app.goo.gl/2uN9A9GkPMsecEzm8',
         sameAs: [
           'https://www.facebook.com/share/18yHNTVT84/?mibextid=wwXIfr',
@@ -177,9 +176,7 @@ export default function RootLayout({ children }) {
         containsPlace: {
           '@type': 'Accommodation',
           additionalType: 'https://schema.org/Apartment',
-          name: 'Entire 2-Bedroom Serviced Residence',
-          numberOfBedrooms: 2,
-          numberOfBathroomsTotal: 1,
+          name: 'Entire Private Serviced Residence',
           occupancy: {
             '@type': 'QuantitativeValue',
             minValue: 1,
@@ -198,7 +195,7 @@ export default function RootLayout({ children }) {
         },
         makesOffer: {
           '@type': 'Offer',
-          name: 'Entire 2-Bedroom Serviced Residence Nightly Rate',
+          name: 'Entire Private Serviced Residence Nightly Rate',
           price: '68',
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
@@ -220,7 +217,7 @@ export default function RootLayout({ children }) {
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: 'Lake Crown Beira',
-        description: 'Luxury 2-bedroom lakeside serviced apartment in Colombo 02, Sri Lanka.',
+        description: 'Serene lakeside serviced residence in Colombo 02, Sri Lanka.',
         inLanguage: 'en',
         publisher: { '@id': `${SITE_URL}/#lodging` },
       },
@@ -228,7 +225,7 @@ export default function RootLayout({ children }) {
         '@type': 'WebPage',
         '@id': `${SITE_URL}/#webpage`,
         url: SITE_URL,
-        name: 'Lake Crown Beira | 2-Bedroom Serviced Apartment by Beira Lake, Colombo 02',
+        name: 'Lake Crown Beira',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#lodging` },
         primaryImageOfPage: {
